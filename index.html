@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1a18" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日日">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>日日是好日 · 日程</title>
+<style>
+:root{
+  --bg:#f6f1e7; --card:#fffdf8; --ink:#2b2724; --sub:#8a8178; --line:#e9e1d3; --soft:#f1ebdf;
+  --accent:#c0583a;
+  --study:#3f6fb5; --speak:#e07a2f; --eq:#d4517a; --life:#3e9b6a; --work:#5b6b7c; --qual:#8a5cc2;
+  --r:18px; --shadow:0 1px 2px rgba(60,40,20,.05),0 8px 24px rgba(60,40,20,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1c1a18; --card:#262320; --ink:#efe8dd; --sub:#a39a8f; --line:#3a352f; --soft:#2f2b27;
+    --accent:#e27a5a; --study:#7fa6e6; --speak:#f0a05e; --eq:#ec7fa2; --life:#6cc596; --work:#9aaabb; --qual:#b892ea;
+    --shadow:none; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;line-height:1.5;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 24px) env(safe-area-inset-left)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.serif{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",serif}
+
+.wrap{max-width:1120px;margin:0 auto;padding:18px 16px}
+header.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:6px 2px 16px}
+.brand h1{margin:0;font-size:26px;letter-spacing:.12em;font-weight:700}
+.brand .quote{margin:4px 0 0;color:var(--sub);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--sub)}
+.chip b{color:var(--accent);font-weight:700}
+.chip.link{cursor:pointer}
+.iconbtn{border:1px solid var(--line);background:var(--card);width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
+.iconbtn svg{width:20px;height:20px}
+
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:900px){ .grid{grid-template-columns:420px 1fr;align-items:start} }
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.side{display:flex;flex-direction:column;gap:16px}
+@media (max-width:899px){ .side{display:contents} #calCard{order:1} #dayCard{order:2} #roadCard{order:3} .stats{order:4} }
+
+/* calendar */
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.calhead h2{margin:0;font-size:20px;letter-spacing:.06em}
+.calhead .nav{display:flex;gap:6px}
+.calhead .nav button{border:1px solid var(--line);background:transparent;border-radius:10px;height:34px;min-width:34px;padding:0 10px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.dow div{text-align:center;font-size:12px;color:var(--sub);padding:4px 0}
+.dow div:nth-child(n+6){color:var(--accent)}
+.cell{position:relative;aspect-ratio:1/1.05;border-radius:12px;border:1px solid transparent;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cell .n{font-size:14px;position:relative;z-index:1;font-variant-numeric:tabular-nums}
+.cell svg.ring{position:absolute;inset:50% auto auto 50%;width:78%;height:78%;transform:translate(-50%,-50%) rotate(-90deg)}
+.cell .ringbg{stroke:var(--line)}
+.cell .ringfg{stroke:var(--life);transition:stroke-dashoffset .5s}
+.cell.rest .n{color:var(--accent)}
+.cell.future .n{color:var(--sub)}
+.cell.blank{visibility:hidden}
+.cell.today{background:var(--soft)}
+.cell.today .n{font-weight:800}
+.cell.sel{border-color:var(--ink)}
+.cell.full .n{color:#fff}
+.cell.full .fillc{fill:var(--life)}
+.cell .notedot{position:absolute;bottom:9%;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.cell .mark{position:absolute;top:6%;right:10%;width:6px;height:6px;border-radius:50%;background:var(--study)}
+.legend{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--sub)}
+
+/* roadmap */
+.vision{margin:0 0 14px;padding:2px 0 2px 12px;border-left:3px solid var(--study);font-size:15px;line-height:1.75}
+.phase{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:5px 0;font-size:13px;color:var(--sub);border-bottom:1px dashed var(--line)}
+.phase:last-child{border-bottom:none}
+.phase .dt{font-variant-numeric:tabular-nums}
+.phase.past{opacity:.55}
+.phase.now{color:var(--ink);font-weight:700}
+.phase.now .dt::before{content:"● ";color:var(--study)}
+.phase small{display:block;font-weight:400;color:var(--sub)}
+.road .sub{font-size:12px;color:var(--sub);margin:12px 0 0}
+
+/* stats */
+.stats .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--soft);border-radius:14px;padding:10px;text-align:center}
+.stat .v{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12px;color:var(--sub)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:44px 1fr 42px;align-items:center;gap:8px;font-size:13px}
+.bar .t{height:8px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:99px;transition:width .6s}
+.bar .p{text-align:right;color:var(--sub);font-variant-numeric:tabular-nums}
+.card h3{margin:0 0 12px;font-size:15px;color:var(--sub);font-weight:600;letter-spacing:.05em}
+
+/* day panel */
+.dayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dayhead .d{font-size:30px;font-weight:700;letter-spacing:.04em;line-height:1.1}
+.dayhead .w{color:var(--sub);font-size:14px;margin-top:4px}
+.dayhead .acts{display:flex;gap:6px}
+.focus{margin-top:14px;background:var(--soft);border-radius:14px;padding:10px 14px;font-size:13px;display:flex;flex-direction:column;gap:5px}
+.focus div{display:flex;gap:8px;align-items:baseline}
+.focus .k{flex:none;font-size:11px;padding:1px 8px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.prog{margin:14px 0 6px;display:flex;align-items:center;gap:12px}
+.prog .t{flex:1;height:10px;border-radius:99px;background:var(--soft);overflow:hidden}
+.prog .t i{display:block;height:100%;background:linear-gradient(90deg,var(--life),#7ccf9d);border-radius:99px;transition:width .5s}
+.prog .c{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.todaybtn{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 12px;font-size:13px}
+.todaybtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.busyhint{font-size:12px;color:var(--sub);margin:4px 0 0}
+.period{margin-top:18px}
+.period h4{margin:0 0 6px;font-size:13px;color:var(--sub);font-weight:600;letter-spacing:.2em;display:flex;align-items:center;gap:8px}
+.period h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 6px;border-radius:12px;transition:background .2s}
+.task:hover{background:var(--soft)}
+.chk{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--c);background:transparent;display:grid;place-items:center;padding:0;margin-top:1px;transition:background .2s,transform .15s}
+.chk svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .25s .05s}
+.task.done .chk{background:var(--c)}
+.task.done .chk svg{stroke-dashoffset:0}
+.chk:active{transform:scale(.88)}
+.tbody{flex:1;min-width:0;cursor:pointer}
+.tline{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ttime{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;min-width:36px}
+.ttitle{font-size:15.5px;font-weight:600}
+.task.done .ttitle{color:var(--sub);text-decoration:line-through;text-decoration-color:var(--c);text-decoration-thickness:2px}
+.tag{font-size:11px;padding:1px 8px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);white-space:nowrap}
+.tnote{font-size:13px;color:var(--sub);margin-top:2px}
+.tdel{flex:none;border:none;background:transparent;color:var(--sub);width:30px;height:30px;border-radius:8px;opacity:0;transition:opacity .2s}
+.task:hover .tdel{opacity:1}
+@media (hover:none){ .tdel{opacity:.45} }
+.addrow{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.addrow input[type=text]{flex:1;min-width:160px}
+.inp{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;outline:none;min-width:0}
+.inp:focus{border-color:var(--ink)}
+.btn{border:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 16px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.journal{margin-top:20px}
+.journal label{font-size:13px;color:var(--sub);letter-spacing:.1em}
+.journal textarea{width:100%;min-height:76px;margin-top:6px;resize:vertical;line-height:1.6}
+.empty{color:var(--sub);text-align:center;padding:24px 0}
+
+/* sheet */
+.mask{position:fixed;inset:0;background:rgba(20,15,10,.35);display:none;z-index:20}
+.mask.on{display:block}
+.sheet{position:fixed;z-index:21;left:50%;bottom:0;transform:translate(-50%,105%);width:min(680px,100%);max-height:88vh;overflow:auto;
+  background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:translate(-50%,0)}
+.sheet h2{margin:0 0 4px;font-size:20px}
+.sheet section{margin-top:20px}
+.sheet section > h3{font-size:14px;color:var(--sub);margin:0 0 10px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:5px 14px;font-size:13px}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.trow{display:grid;grid-template-columns:86px 1fr 76px 32px;gap:6px;margin-bottom:6px;align-items:center}
+.trow .inp{padding:7px 8px;font-size:14px}
+.trow .x{border:none;background:transparent;color:var(--sub);height:32px}
+.trow small{grid-column:2/4;color:var(--sub);font-size:12px;margin-top:-4px}
+.restdays{display:flex;gap:6px;flex-wrap:wrap}
+.restdays label{border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:13px;display:flex;gap:4px;align-items:center}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f2 label{font-size:12px;color:var(--sub);display:flex;flex-direction:column;gap:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--sub);margin-top:8px}
+
+/* toast & burst */
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:30;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .2s;white-space:nowrap;opacity:0;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.burst{position:fixed;pointer-events:none;z-index:29;width:8px;height:8px;border-radius:2px;animation:fly .9s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}
+@media (max-width:420px){ .dayhead .d{font-size:26px} .brand h1{font-size:22px} .card{padding:14px}
+  .trow{grid-template-columns:92px 1fr 62px 24px;gap:4px} .trow .inp{padding:7px 5px;font-size:13px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1 class="serif">日日是好日</h1>
+      <p class="quote serif" id="quote"></p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <button class="iconbtn" id="openSet" aria-label="设置">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+    </button>
+  </header>
+
+  <div class="grid">
+    <div class="side">
+      <div class="card" id="calCard">
+        <div class="calhead">
+          <h2 class="serif" id="monthTitle"></h2>
+          <div class="nav">
+            <button id="prevM" aria-label="上个月">‹</button>
+            <button id="thisM">今天</button>
+            <button id="nextM" aria-label="下个月">›</button>
+          </div>
+        </div>
+        <div class="dow"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>
+        <div class="days" id="days"></div>
+        <div class="legend"><span>圆环 = 完成度</span><span>实心 = 全部完成</span><span style="color:var(--accent)">• 有日记</span><span style="color:var(--study)">• 阶段考核 / 月度事项</span></div>
+      </div>
+      <div class="card road" id="roadCard">
+        <h3>我的路线</h3>
+        <p class="vision serif">有一天，我参与建设的供水系统，能让一个女孩不必每天走很远的路去打水，而是有时间上学、读书，选择自己的人生。</p>
+        <div id="phases"></div>
+        <p class="sub">压缩版计划：为了 2029年4月入学，所有内容排在 2028年8月下旬笔试之前。东大是阶段性目标，不是终点。</p>
+      </div>
+      <div class="card stats">
+        <h3>坚持的样子</h3>
+        <div class="row3">
+          <div class="stat"><div class="v" id="sStreak">0</div><div class="l">连续达标天</div></div>
+          <div class="stat"><div class="v" id="sMonth">0%</div><div class="l">本月完成率</div></div>
+          <div class="stat"><div class="v" id="sHours">0</div><div class="l">本周学习小时</div></div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <p class="hint">达标 = 当天完成 80% 以上（很忙的日子只算核心项）。分类统计最近 30 天。学习小时按打勾的学习块计算（考学＋资格），目标每周 20 小时。</p>
+      </div>
+    </div>
+
+    <div class="card" id="dayCard">
+      <div class="dayhead">
+        <div>
+          <div class="d serif" id="dTitle"></div>
+          <div class="w" id="dSub"></div>
+        </div>
+        <div class="acts">
+          <button class="todaybtn" id="busyBtn" title="只保留核心项">今天很忙</button>
+          <button class="todaybtn" id="goToday">回到今天</button>
+        </div>
+      </div>
+      <div class="focus" id="focus"></div>
+      <div class="prog"><div class="t"><i id="pBar"></i></div><div class="c" id="pTxt"></div></div>
+      <p class="busyhint" id="busyHint" hidden>忙碌模式：只保留法语、英语、表达和睡眠。累了就少做一点，但别断。</p>
+      <div id="taskList"></div>
+      <form class="addrow" id="addForm">
+        <input class="inp" type="time" id="addTime" aria-label="时间">
+        <input class="inp" type="text" id="addTitle" placeholder="给这一天加一件事…" autocomplete="off">
+        <select class="inp" id="addCat" aria-label="分类"></select>
+        <button class="btn" type="submit">添加</button>
+      </form>
+      <div class="journal">
+        <label for="note">今天一句话</label>
+        <textarea class="inp" id="note" placeholder="今天最想记住的一件事 / 一个情绪和它的原因 / 明天的第一步"></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="设置">
+  <h2 class="serif">设置</h2>
+  <section>
+    <h3>东大笔试</h3>
+    <div class="f2">
+      <label>名称<input class="inp" id="examName" placeholder="例：东大修士 笔试"></label>
+      <label>日期<input class="inp" type="date" id="examDate"></label>
+    </div>
+    <p class="hint">8/25 是参照 2027年度入试推算的，拿到 2029年度募集要项后改成准确日期。压缩计划从 2027/1/4 开始，按日期排到 2028年8月底；要整体调整的话告诉我。</p>
+  </section>
+  <section>
+    <h3>资格考试（第一次検定）</h3>
+    <div class="f2" id="qualForm">
+      <label>1級電気 一次 考试日<input class="inp" type="date" data-q="den"></label>
+      <label>1級建築 一次 考试日<input class="inp" type="date" data-q="ken"></label>
+      <label>开始准备（每周6小时）<input class="inp" type="date" id="qualStart"></label>
+    </div>
+    <p class="hint">日期来自国交省公布的令和9年度日程：電気 7/11、建築 7/18，申请 2/12～2/26（只考一次可以到 4/6）。考试日清空就不排这场。</p>
+  </section>
+  <section>
+    <h3>哪几天是休息日</h3>
+    <div class="restdays" id="restDays"></div>
+    <p class="hint">年末年始（12/29～1/3）自动按休息日安排。</p>
+  </section>
+  <section>
+    <h3>每日模板（改了只影响还没打过勾的日子）</h3>
+    <div class="tabs"><button data-t="work" class="on">工作日</button><button data-t="rest">休息日</button></div>
+    <div id="tplList"></div>
+    <div class="btns"><button class="btn ghost" id="tplAdd">+ 加一项</button><button class="btn ghost" id="tplReset">恢复推荐模板</button></div>
+    <p class="hint">标着「自动换内容」的项目，会按备考进度或日期自动换成具体内容，标题可以随便改。</p>
+  </section>
+  <section>
+    <h3>备份</h3>
+    <div class="btns">
+      <button class="btn ghost" id="exp">导出备份</button>
+      <button class="btn ghost" id="imp">导入备份</button>
+      <button class="btn danger" id="reset">全部重置</button>
+      <input type="file" id="impFile" accept="application/json,.json" hidden>
+    </div>
+    <p class="hint">数据只存在这台设备的浏览器里。电脑和手机之间不会自动同步，可以用导出 / 导入来搬。</p>
+  </section>
+  <section><button class="btn" id="closeSet" style="width:100%">完成</button></section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ================= 分类 =================
+const CATS = {
+  study:{name:'考学', v:'--study'},
+  qual: {name:'资格', v:'--qual'},
+  speak:{name:'语言', v:'--speak'},
+  eq:   {name:'情商', v:'--eq'},
+  life: {name:'生活', v:'--life'},
+  work: {name:'工作', v:'--work'},
+};
+
+// ================= 考学：24个月计划 =================
+// 前3个月按周推进（高中数学重建），之后按月
+const WEEKS = [
+  {t:'方程与不等式 · 一元二次方程', b:'入門問題精講 数学Ⅰ・A'},
+  {t:'二次函数', b:'入門問題精講 数学Ⅰ・A'},
+  {t:'指数函数与对数函数', b:'入門問題精講 数学Ⅱ・B'},
+  {t:'三角函数基础', b:'入門問題精講 数学Ⅱ・B'},
+  {t:'三角函数公式', b:'入門問題精講 数学Ⅱ・B'},
+  {t:'平面向量', b:'入門問題精講 数学Ⅲ・C'},
+  {t:'空间向量基础', b:'入門問題精講 数学Ⅲ・C'},
+  {t:'数列与求和 · 极限的初步概念', b:'入門問題精講 数学Ⅱ・B'},
+  {t:'函数极限', b:'入門問題精講 数学Ⅲ・C'},
+  {t:'导数的定义 · 基本求导公式', b:'入門問題精講 数学Ⅲ・C'},
+  {t:'不定积分', b:'入門問題精講 数学Ⅲ・C'},
+  {t:'定积分基础', b:'入門問題精講 数学Ⅲ・C'},
+  {t:'第1～3个月总复习', b:'把错题本从头过一遍'},
+];
+// 压缩版：为了 2029年4月入学，所有内容在 2028年8月下旬的笔试前学完。
+// 和原来的24个月计划相比：热力学只做概要、水力学合并成一段、水处理合并成一段，过去问提前到5月。
+const PLAN_START = '2027-01-04';
+const SEGS = [
+  {a:'2027-04-04', z:'2027-04-30', t:'极限与连续 · 一元函数微分', b:'大学微积分教材'},
+  {a:'2027-05-01', z:'2027-07-18', pause:true},
+  {a:'2027-07-19', z:'2027-08-14', t:'一元函数积分', b:'大学微积分教材'},
+  {a:'2027-08-15', z:'2027-09-11', t:'多元函数微分 · 偏导数 · 重积分', b:'大学微积分教材'},
+  {a:'2027-09-12', z:'2027-10-09', t:'矩阵运算 · 行列式 · 线性方程组', b:'线性代数教材'},
+  {a:'2027-10-10', z:'2027-10-30', t:'特征值与特征向量 · 数学总复习', b:'线性代数教材'},
+  {a:'2027-10-31', z:'2027-11-27', t:'一阶 / 二阶常微分方程', b:'把工程里的简单应用题也做一做'},
+  {a:'2027-11-28', z:'2027-12-25', t:'力学', b:'大学物理'},
+  {a:'2027-12-26', z:'2028-01-22', t:'流体力学基础：连续性方程 · 伯努利方程（热力学只看概要）', b:'结合工作里的风量、压力损失来理解'},
+  {a:'2028-01-23', z:'2028-02-19', t:'水力学：静水力学 · 管道流动 · 水头损失 · 泵与管网', b:'和工作里的水泵、管道计算对照着学'},
+  {a:'2028-02-20', z:'2028-03-18', t:'环境化学：pH与酸碱 · 氧化还原 · 水质指标', b:''},
+  {a:'2028-03-19', z:'2028-04-15', t:'环境微生物 · 生物处理原理', b:''},
+  {a:'2028-04-16', z:'2028-05-13', t:'水处理：混凝 · 沉淀 · 过滤 · 消毒 · 活性污泥 · 膜分离', b:''},
+  {a:'2028-05-14', z:'2028-07-15', t:'东大过去问：数学 ＋ 专门科目', b:'按目标专攻的出题范围，限时做'},
+  {a:'2028-07-16', z:'2028-08-31', t:'考前冲刺：过去问 · 口述试验准备', b:'用日语讲清：为什么是我、为什么是这个研究室'},
+];
+const PHASES = [
+  {a:'2027-01-04', z:'2027-04-03', t:'高中数学重建'},
+  {a:'2027-04-04', z:'2027-10-30', t:'微积分 · 线性代数（5～7月暂停）'},
+  {a:'2027-10-31', z:'2028-01-22', t:'微分方程 · 力学 · 流体力学'},
+  {a:'2028-01-23', z:'2028-05-13', t:'水力学 · 环境化学 · 水处理'},
+  {a:'2028-05-14', z:'2028-08-31', t:'过去问 · 出願 · 笔试 · 口述'},
+];
+// 阶段考核（都是周日，放在下一段的第一天上午）
+const CHECKS = {
+  '2027-04-04':'数学基础考核 · 独立完成高中函数、三角函数、基础微积分题',
+  '2027-10-31':'大学数学考核 · 独立解答基础微积分、线性代数、多元微积分题',
+  '2028-01-23':'工科基础考核 · 能计算基本力学、流体力学问题，开始读水环境教材',
+};
+// 东大相关节点：参照 2027年度入试（出願 5/29～6/4，笔试8月下旬）推算，以 2029年度募集要項为准
+const TODAI_DATED = [
+  {date:'2027-12-04', time:'20:30', cat:'study', title:'查清英语要求：东大工学系要 TOEFL 还是可以用 TOEIC', note:'看募集要项里的「外国語試験(英語)について」和提交期限。需要 TOEFL 的话，预约 2028年1～2月的第一次考试'},
+  {date:'2028-03-04', time:'20:30', cat:'study', title:'联系目标研究室：发邮件，争取研究室访问', note:'水环境 · 上下水道 · 水资源方向。顺便问清楚能不能在职读'},
+  {date:'2028-03-18', time:'20:30', cat:'study', title:'研究计划书：写第一稿', note:'把供水基础设施和女性、女孩的生活机会结合起来'},
+  {date:'2028-04-15', time:'20:30', cat:'study', title:'研究计划书：请人看，改第二稿', note:''},
+  {date:'2028-05-06', time:'20:30', cat:'study', title:'确认 2029年度募集要項', note:'出願日程、英语成绩提交期限、目标专攻的入试案内（有没有冬入试可以当备选）'},
+  {date:'2028-05-27', time:'20:30', cat:'study', title:'出願（预计这几天开始）', note:'参照2027年度是 5/29～6/4，以募集要項为准。WEB出願'},
+];
+const PREP = [
+  '买好《入門問題精講 数学Ⅰ・A》《Ⅱ・B》',
+  '翻一遍数学Ⅰ・A的目录，标出完全忘了的章节',
+  '做10道一元二次方程，摸一下现在的起点',
+  '准备错题本：题目 / 错因 / 正确思路',
+  '装好 Anki，建一个法语卡组',
+  '查一下东大都市工学、社会基盘学专攻的募集要项在哪里发布',
+  '写下2027年最重要的3个目标',
+];
+
+// ================= 资格：1級電気・1級建築 第一次検定 =================
+// o:true = 和管工事一次重叠的部分（施工管理法、建设业法、劳安法），以复习为主
+const SUBJ = {
+  den:[
+    {t:'電気工学等：電気理論'}, {t:'電気工学等：電気機器'}, {t:'電気工学等：電力系統'},
+    {t:'電気設備：発電・変電'}, {t:'電気設備：送配電'}, {t:'電気設備：構内電気設備'},
+    {t:'電気設備：電車線・その他'}, {t:'関連分野：機械設備・土木・建築'}, {t:'設計・契約'},
+    {t:'施工管理法：工程管理', o:true}, {t:'施工管理法：品質管理', o:true}, {t:'施工管理法：安全管理', o:true},
+    {t:'法規：建設業法・労働安全衛生法', o:true}, {t:'法規：電気事業法・電気工事士法 等'}, {t:'応用能力問題'},
+  ],
+  ken:[
+    {t:'建築学等：環境工学'}, {t:'建築学等：構造力学・一般構造'}, {t:'建築学等：建築材料'},
+    {t:'共通：設備・測量・契約'}, {t:'施工：躯体工事'}, {t:'施工：仕上げ工事'},
+    {t:'施工管理法：施工計画', o:true}, {t:'施工管理法：工程管理', o:true}, {t:'施工管理法：品質管理', o:true},
+    {t:'施工管理法：安全管理', o:true}, {t:'法規：建築基準法'}, {t:'法規：建設業法・労働安全衛生法 等', o:true},
+    {t:'応用能力問題'},
+  ],
+};
+// 令和9年度日程（国土交通省 2026/12/16 公表）。電気の第二次検定日は未確認
+const DATED = [
+  {date:'2027-02-12', time:'12:30', cat:'qual', title:'申请：1級電気・1級建築 第一次検定', note:'一次和二次一起申请是 2/12～2/26；只申请第一次検定可以到 4/6。先确认自己选哪种'},
+  {date:'2027-02-24', time:'12:30', cat:'qual', title:'确认：两个申请都已经完成', note:'一次二次同时申请截止 2/26，只申请一次截止 4/6'},
+  {date:'2027-08-24', time:'12:30', cat:'qual', title:'1級建築 第一次検定 合格发表', note:'不管结果如何，先好好吃一顿'},
+];
+
+// ================= 情商：12周训练 =================
+const EQP = [
+  {name:'认识自己的情绪', list:[
+    '今天有情绪时，分开写：事实 / 情绪 / 解释',
+    '有人没回消息时，想出另外两种合理的解释',
+    '被指出问题时，记下第一反应，再想一个更合理的回应',
+    '给今天最强烈的一个情绪起个准确的名字：焦虑？失落？委屈？',
+    '情绪最强烈的时候不做决定，过半小时再说',
+    '留意一次：我是不是把「解释」当成了「事实」？',
+  ]},
+  {name:'训练表达', list:[
+    '开口前，先用一句话确认对方的意思',
+    '汇报按：结论 → 理由 → 对方需要知道的信息',
+    '少绕一次圈子：先说需求，再说背景',
+    '提出自己的观点前，先复述一次对方的观点',
+    '把一件自己想要的事说清楚，不让对方去猜',
+    '一次交流结束前，帮对方总结一下重点',
+  ]},
+  {name:'提高共情', list:[
+    '问一次：「你是希望我帮你想办法，还是想先聊聊？」',
+    '判断对方要的是：被理解、建议，还是实际帮助',
+    '有人抱怨时，先说「听起来最近真的挺辛苦的」，不急着给建议',
+    '同事质疑方案时，先问清楚他担心的到底是什么',
+    '留意对方的表情、语气和停顿，不只听内容',
+    '不直接认定自己的猜测是对的，问一句确认',
+  ]},
+  {name:'建立边界', list:[
+    '从低风险的小事拒绝一次：理解对方 ＋ 说明决定',
+    '拒绝之后，不追加道歉，也不过度解释',
+    '想答应时先问自己：我是真的想帮，还是怕对方失望？',
+    '记住：替代方案是选择，不是义务',
+    '保护一次自己的学习时间，不被临时要求打断',
+    '别人失望时告诉自己：这不等于我做错了',
+  ]},
+  {name:'提高社交判断', list:[
+    '同一个不同意见，分别想出对同事、对上司、在正式会议上的说法',
+    '对上司试一次：「この部分について、一点確認させていただきたいことがあります。」',
+    '技术讨论试一次：「施工性の観点から、こちらの納まりには懸念があります。」',
+    '观察一位你觉得沟通得体的人，学他一个做法',
+    '按场合调整信息量：上司要结论，同事要细节',
+    '今天调整一次语气，但不调整立场',
+  ]},
+  {name:'处理冲突与亲密关系', list:[
+    '用「事实＋感受＋需求＋请求」表达一次不满',
+    '把一句「你总是…」改成「我感到…因为…希望…」',
+    '出现分歧时，先说出对方观点里合理的部分',
+    '理解一个人为什么生气，同时不认同他的表达方式',
+    '坚持一个合理的决定，即使对方不高兴',
+    '冲突之后只回答3个问题，然后停止复盘',
+  ]},
+];
+
+// ================= 语言 =================
+// 工作中的日语表达（白天）
+const WORKSPEAK = [
+  '汇报三段式：現状 → 理由 → 代替案（「現状の施工方法では納まりが難しいと考えています。理由は…」）',
+  '确认对方的担心：「特に懸念されているのは、施工性でしょうか。それとも維持管理の面でしょうか。」',
+  '开口前在脑中先定一句结论，说完这句再展开',
+  '想到新点子时，先把当前这句话说完，再说下一个',
+  '用一次「〜の観点から考えると」连接观点',
+  '用一次「〜を踏まえると」承接前面的信息',
+  '提风险时用一次「〜という懸念があります」',
+  '会议发言前，在纸上写：结论 / 理由1 / 理由2',
+  '回答问题时，第一句只说结论',
+  '邮件第一句写结论，对方只读第一句也能懂',
+  '想说「不知道」时：「確認して、〇時までにご連絡します」',
+  '向设计提一个技术问题：先说背景，再问具体的点',
+  '说话允许停顿，但不推翻已经说出口的句子',
+  '向上司说明一个自己的建议，并附上依据',
+  '用数字代替「很多 / 很快」：风量、静压、日期',
+  '跟读一句日本同事在会上说得很自然的话',
+  '和其他专业协调时，先说对方能得到什么',
+  '电话前写下要确认的3件事，挂断前逐条复核',
+];
+// 晚上「先写后说」和周末「一题四语」的话题
+const TOPICS = [
+  '为什么我想从事水务基础设施工作？',
+  '为什么调整风管高度、减少弯头能降低静压损失？',
+  '建筑给排水和市政供水有什么不同？',
+  '缺少自来水会怎样影响女孩受教育的机会？',
+  '我为什么想读东京大学的修士？',
+  '今天工作中遇到的一个问题，以及我的判断',
+  '向新人解释怎么看施工图',
+  '独立对我意味着什么？',
+  '我理想中的周末是什么样的？',
+  '把这周学的一个数学概念讲给外行听',
+  '为什么基础设施也是人权问题？',
+  '温柔而坚定，在工作中是什么样子？',
+  '技术和管理，我为什么都想做？',
+  '我推荐的一本书或一部电影',
+  '过去一年我最大的变化是什么？',
+  '如果去发展中国家做供水项目，我最想先了解什么？',
+  '跑步给我带来了什么？',
+  '一个让我改变看法的经历',
+  '2027年我最想完成的一件事',
+  '我是怎样学语言的？',
+];
+const EN = [
+  'Why is access to clean water important for gender equality?',
+  'Explain your job to someone outside construction.',
+  'What is static pressure loss, and how can it be reduced?',
+  'Why do you want to study at the University of Tokyo?',
+  'Describe a water supply problem in developing countries.',
+  'What does sustainable development mean to you?',
+  'What makes an infrastructure project succeed?',
+  'Talk about a problem you solved at work recently.',
+  'Why is infrastructure a human rights issue?',
+  'Your plan for this year, in two minutes.',
+  'How do you balance work, study and rest?',
+  'What did you learn this week?',
+  'Describe your ideal weekend.',
+  'Why do you want to do both engineering and project management?',
+  'What would you check first in a new water supply project?',
+];
+const FR = [
+  ['Je m\'intéresse à l\'eau et à l\'environnement.','我对水和环境感兴趣。'],
+  ['Je voudrais travailler dans ce domaine.','我希望在这个领域工作。'],
+  ['J\'apprends le français tous les jours.','我每天学法语。'],
+  ['Je parle chinois, japonais et anglais.','我会说中文、日语和英语。'],
+  ['J\'habite au Japon.','我住在日本。'],
+  ['Je prends le train pour aller au travail.','我坐电车去上班。'],
+  ['Je cours trois fois par semaine.','我每周跑三次步。'],
+  ['Le matin, je bois un verre d\'eau.','早上我喝一杯水。'],
+  ['L\'eau potable est un droit humain.','安全的饮用水是一项人权。'],
+  ['Je voudrais étudier à l\'université de Tokyo.','我想在东京大学学习。'],
+  ['Le week-end, je me repose.','周末我休息。'],
+  ['Il y a beaucoup de travail cette semaine.','这周工作很多。'],
+  ['Je n\'ai pas le temps aujourd\'hui, mais demain, c\'est possible.','我今天没时间，不过明天可以。'],
+  ['Comment ça va ? — Ça va bien, merci.','最近怎么样？——挺好的，谢谢。'],
+  ['J\'aime lire et marcher.','我喜欢读书和散步。'],
+  ['Aujourd\'hui, il fait beau.','今天天气很好。'],
+  ['Qu\'est-ce que tu fais ce soir ?','你今晚做什么？'],
+  ['Petit à petit, l\'oiseau fait son nid.','一点一点，鸟儿筑成了巢。（积少成多）'],
+  ['Chaque goutte compte.','每一滴都算数。'],
+  ['Je suis fatigué, mais je continue.','我很累，但我会继续。'],
+];
+
+const QUOTES = [
+  '温柔不意味着妥协，坚定不意味着冷漠。',
+  '别人因为你的选择而失望，不代表你的选择是错的。',
+  '你的价值不完全取决于你的成就。',
+  '先把一个想法完整说完，再进入下一个。',
+  '自我成长不等于每一分钟都必须产生价值。',
+  '优先积累别人拿不走的能力。',
+  '你想解决的是工程问题，但你真正关心的是工程背后的人。',
+  '把这份体贴，也留一点给自己。',
+  '结构完整、意思准确，比流利但混乱更重要。',
+  '理解不等于接受。',
+  '真正的独立，也包括能接受帮助、表达脆弱。',
+  '不追求成为完美的人，也要成为喜欢自己生活的人。',
+  '第一个月的目标不是速度，而是重新建立数学思维。',
+  '东大是阶段性目标，不是终点。',
+  '成长不是不再犯错，而是越来越清楚自己要什么。',
+  '慢慢来，比较快。',
+  'Petit à petit, l\'oiseau fait son nid.',
+  '日日是好日。',
+];
+const Q2027 = ['明确方向：确定职业目标、读研意向和资格考试计划','专业提升：系统学设备专业知识，整理3个技术案例','能力突破：争取独立负责一项技术或协调任务','总结与调整：评估专业能力、收入、储蓄和生活状态'];
+
+// ================= 推荐模板 =================
+function T(id,time,cat,title,note,extra){ return Object.assign({id,time,cat,title,note:note||''},extra||{}); }
+function defaultTemplates(){ return {
+  work:[
+    T('a01','06:45','life','起床 · 一杯温水，先不看手机','睁眼后的前10分钟留给自己'),
+    T('a02','07:00','speak','法语 · 25分钟','',{rot:'fr', core:true}),
+    T('a03','08:00','speak','通勤 · 听一段 NHK 新闻','记住其中一个观点，晚上可以拿来复述'),
+    T('a04','08:50','work','写下今天工作最重要的1件事','先做它，再回邮件'),
+    T('a05','10:00','speak','工作中的日语','',{rot:'work'}),
+    T('a06','12:30','speak','英语 · 2分钟口语','一题三遍：直接说 → 整理结构 → 流畅说完',{rot:'en', core:true}),
+    T('a07','14:00','eq','情商练习','',{rot:'eq'}),
+    T('a08','17:45','work','下班前3行复盘','完成了什么 / 卡在哪 / 明天第一步'),
+    T('a09','18:50','life','跑步 30分钟','以能长期坚持为准，不拼速度',{dow:[2,4]}),
+    T('a10','19:30','life','好好吃晚饭',''),
+    T('a11','20:00','study','考学 · 2小时','',{rot:'study', slot:'eve', hours:2}),
+    T('a12','22:05','speak','先写后说（15分钟）','',{rot:'cnjp', core:true}),
+    T('a13','22:30','eq','睡前只答3个问题','我有没有尊重对方？有没有表达真实想法？下次最值得改的一件事？答完就停'),
+    T('a14','23:00','life','放下手机，睡觉','明天的你会感谢现在的你',{core:true}),
+  ],
+  rest:[
+    T('b01','08:00','life','自然醒（不晚于8:30）','作息别和工作日差太多'),
+    T('b02','08:40','speak','法语 · 25分钟','',{rot:'fr', core:true}),
+    T('b03','09:15','study','考学 · 上午3小时','',{rot:'study', slot:'am', hours:3}),
+    T('b04','12:30','life','午饭，离开书桌','',{}),
+    T('b05','14:00','life','跑步 / 运动','这周的第3次',{dow:[6]}),
+    T('b06','14:00','life','出门走走，或者什么都不做','自我成长不等于每一分钟都必须产生价值',{dow:[0]}),
+    T('b07','15:30','study','考学 · 下午2小时','',{rot:'study', slot:'pm', hours:2}),
+    T('b08','17:45','speak','一题四语（20分钟）','',{rot:'four', core:true}),
+    T('b09','19:00','life','做一件不为成就的事','做饭、看电影、逛书店、画画……什么都行',{dow:[6]}),
+    T('b10','20:00','eq','联系一位朋友或家人','不为什么，就问一句最近好吗',{dow:[6]}),
+    T('b11','20:30','life','记账 · 应急资金进度','目标：存够6个月必要生活费，再考虑 NISA',{dow:[6], nth:1}),
+    T('b12','20:30','work','整理一个技术案例','发现问题 → 分析原因 → 比较方案 → 选择方案 → 验证结果。一年攒12个',{dow:[6], nth:2}),
+    T('b13','19:30','life','月度复盘（15分钟）','这个月学到了什么？专业能力有没有进步？有没有为了迎合别人忽略自己？生活是不是更接近想要的样子？',{dow:[0], nth:1}),
+    T('b14','19:50','eq','情商自评：6项各打1～5分','情绪觉察 / 情绪调节 / 沟通表达 / 共情 / 边界 / 冲突处理。写下具体变化，比分数重要',{dow:[0], nth:1}),
+    T('b15','20:00','speak','每月录音：同一主题用中日英各说2分钟','和上个月比：15秒内说出结论了吗？有没有跑题、推翻自己的句子？',{dow:[0], nth:1}),
+    T('b16','20:15','study','东大情报：今天查一项','募集要项 / 研究室（水环境·上下水道·水资源）/ 过去问 / 能不能在职读',{dow:[0], nth:3}),
+    T('b17','20:30','life','每周回顾（15分钟）','这周学了几小时？哪里卡住了？下周最重要的3件事？',{dow:[0]}),
+    T('b18','23:00','life','放下手机，睡觉','',{core:true}),
+  ],
+};}
+
+// ================= 工具 =================
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,'0');
+const keyOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseKey = k => { const [y,m,d] = k.split('-').map(Number); return new Date(y,m-1,d); };
+const dayNum = d => Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5);
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const uid = () => Math.random().toString(36).slice(2,9);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD = ['日','一','二','三','四','五','六'];
+const clone = o => JSON.parse(JSON.stringify(o));
+const todayKey = () => keyOf(new Date());
+const pick = (arr, d, salt) => arr[((dayNum(d)*7 + salt) % arr.length + arr.length) % arr.length];
+
+// ================= 数据 =================
+const STORE = 'nichinichi-v1';
+const VERSION = 4;
+const DEFAULT_QUALS = () => ({
+  quals:[ {id:'den', name:'1級電気工事施工管理', short:'電気', date:'2027-07-11'},
+          {id:'ken', name:'1級建築施工管理',     short:'建築', date:'2027-07-18'} ],
+  qualStart:'2027-02-01', qualSprint:'2027-05-01',
+});
+const DEFAULT_SETTINGS = Object.assign({ examName:'东大修士 笔试（预计）', examDate:'2028-08-25', restDays:[0,6] }, DEFAULT_QUALS());
+function fresh(){ return { version:VERSION, firstDay:todayKey(), settings:clone(DEFAULT_SETTINGS), templates:defaultTemplates(), days:{} }; }
+let state;
+try { state = JSON.parse(localStorage.getItem(STORE)); } catch(e){ state = null; }
+if(!state || !state.templates || !state.days || !state.settings) state = fresh();
+if(state.version === 2){
+  // 第二版 → 第三版：只加资格考试设置，不动模板和记录
+  Object.assign(state.settings, DEFAULT_QUALS());
+  state.version = 3;
+}
+if(state.version === 3){
+  // 第三版 → 第四版：倒计时改成东大笔试（如果还是旧的默认值）
+  if(state.settings.examDate === '2029-04-01'){ state.settings.examName = DEFAULT_SETTINGS.examName; state.settings.examDate = DEFAULT_SETTINGS.examDate; }
+  state.version = VERSION;
+}
+if(state.version !== VERSION){
+  // 从第一版升级：换成新模板，保留日记和自己加的事项
+  state.templates = defaultTemplates();
+  state.settings = Object.assign(clone(DEFAULT_SETTINGS), { restDays: state.settings.restDays || [0,6] },
+    state.settings.examDate ? { examName: state.settings.examName, examDate: state.settings.examDate } : {});
+  Object.values(state.days).forEach(r => { delete r.tpl; r.done = {}; r.removed = []; });
+  state.version = VERSION;
+}
+const save = () => localStorage.setItem(STORE, JSON.stringify(state));
+
+const isHoliday = d => (d.getMonth()===11 && d.getDate()>=29) || (d.getMonth()===0 && d.getDate()<=3);
+const dayType = d => (state.settings.restDays.includes(d.getDay()) || isHoliday(d)) ? 'rest' : 'work';
+function ensureRec(k){
+  if(!state.days[k]) state.days[k] = { done:{}, extra:[], removed:[], note:'', busy:false };
+  const r = state.days[k];
+  // 第一次在某天操作时，把当时的模板存下来，之后改模板不会影响这一天
+  if(!r.tpl) r.tpl = clone(state.templates[dayType(parseKey(k))]);
+  return r;
+}
+
+// ================= 进度计算 =================
+const startDate = () => parseKey(PLAN_START);
+const inRange = (d, a, z) => dayNum(d) >= dayNum(parseKey(a)) && dayNum(d) <= dayNum(parseKey(z));
+const qualList = () => (state.settings.quals || []).filter(q => q.date)
+  .map(q => Object.assign({}, q, { n: dayNum(parseKey(q.date)) })).sort((a,b) => a.n - b.n);
+// 资格冲刺期：数学只做保持
+const PAUSE = SEGS.find(s => s.pause);
+const inPause = d => !!PAUSE && inRange(d, PAUSE.a, PAUSE.z);
+function topicAt(d){
+  const days = dayNum(d) - dayNum(startDate());
+  const week = Math.floor(days/7) + 1;
+  if(week >= 1 && week <= WEEKS.length) return Object.assign({week}, WEEKS[week-1]);
+  const seg = SEGS.find(s => inRange(d, s.a, s.z));
+  if(seg && seg.pause){
+    // 冲刺期停在暂停前最后学的内容上
+    const prev = SEGS[SEGS.indexOf(seg) - 1];
+    return Object.assign({week}, prev || WEEKS[WEEKS.length-1]);
+  }
+  return Object.assign({week}, seg || {t:'笔试结束 · 准备口述 / 等结果', b:''});
+}
+function studyInfo(d){
+  const days = dayNum(d) - dayNum(startDate());
+  if(days < 0) return { prep:true, left:-days };
+  const tp = topicAt(d);
+  const phase = PHASES.find(p => inRange(d, p.a, p.z));
+  return Object.assign(tp, { phase, check: CHECKS[keyOf(d)] || null, pause: inPause(d), next: topicAt(addDays(d,7)).t });
+}
+// 这一块时间要不要给资格考试？返回 null 就照常学数学
+function qualPlan(d, slot){
+  const s = state.settings, qs = qualList(), n = dayNum(d), dow = d.getDay();
+  if(!qs.length || !s.qualStart || n < dayNum(parseKey(s.qualStart))) return null;
+  const up = qs.filter(q => q.n >= n);
+  if(!up.length) return null;
+  const next = up[0];
+  if(next.n === n) return { q:next, kind:'day' };
+  if(next.n - n <= 13) return { q:next, kind:'final' };       // 考前两周：全部给这场考试
+  const A = qs[0], B = qs[1] || qs[0];
+  const odd = Math.floor((n - dayNum(parseKey(s.qualStart))) / 7) % 2 === 0;
+  if(!PAUSE || n < dayNum(parseKey(PAUSE.a))){
+    // 2～4月：每周6小时（周二 A、周四 B、周日下午轮流）
+    if(slot==='eve' && dow===2) return { q:A, kind:'study' };
+    if(slot==='eve' && dow===4) return { q:B, kind:'study' };
+    if(slot==='pm' && dow===0) return { q: odd ? A : B, kind:'past' };
+    return null;
+  }
+  // 5月～：冲刺。周一三 A、周二四 B，周末大块做过去问和模拟；周五和周六上午留给数学保持
+  if(slot==='eve') return dow===1||dow===3 ? { q:A, kind:'study' } : dow===2||dow===4 ? { q:B, kind:'study' } : null;
+  if(slot==='pm' && dow===6) return { q:A, kind:'past' };
+  if(dow===0) return slot==='am' ? { q: odd ? A : B, kind:'mock' } : { q: odd ? B : A, kind:'past' };
+  return null;
+}
+function qualTask(p, d, slot){
+  const q = p.q, list = SUBJ[q.id] || [{t:'過去問'}];
+  const sub = list[((dayNum(d) * 5 + (slot==='pm'?3:0)) % list.length + list.length) % list.length];
+  const tag = `${q.short}`;
+  const left = q.n - dayNum(d);
+  switch(p.kind){
+    case 'day': return slot==='pm' || slot==='eve'
+      ? { title:'考完了，今天什么都不学', note:'不急着对答案。好好吃一顿，早点睡', cat:'qual', hours:0 }
+      : { title:`考试日：${q.name} 第一次検定`, note:'带好受検票、身份证件和文具，提前到考场', cat:'qual', hours:0 };
+    case 'final': return { title:`${tag} · 考前冲刺：${sub.t}`, note:`还有 ${left} 天。只做过去问和错题，不再开新书，早点睡`, cat:'qual' };
+    case 'mock': return { title:`${tag} · 模拟考（3小时）`, note:'按正式考试的时间整套做一年份过去问，对完答案只看错题', cat:'qual' };
+    case 'past': return { title:`${tag} · 過去問（2小时）：${sub.t}`, note:'计时做，错题按科目记下来' + (sub.o ? '。管工事一次学过，以复习为主' : ''), cat:'qual' };
+    default:     return { title:`${tag} · ${sub.t}`, note:'2小时：看教材这一章，再做对应的过去问' + (sub.o ? '。管工事一次学过，可以少花时间' : ''), cat:'qual' };
+  }
+}
+function studyTask(t, d){
+  const s = studyInfo(d), dow = d.getDay();
+  const qp = qualPlan(d, t.slot);
+  if(qp) return qualTask(qp, d, t.slot);
+  const ex = state.settings.examDate ? dayNum(parseKey(state.settings.examDate)) : null;
+  if(ex !== null && dayNum(d) === ex) return { title:'考完了，今天什么都不学', note:'不急着对答案。好好吃一顿，早点睡', hours:0 };
+  if(ex !== null && dayNum(d) > ex && dayNum(d) - ex <= 30) return { title:'考学 · 口述试验准备（如果还没考）/ 好好休息', note:'用日语讲清：为什么是我、为什么是这个研究室、研究计划的核心' };
+  if(s.pause && !s.prep){
+    const qs = qualList().filter(q => q.n >= dayNum(d));
+    return { title:`数学 · 保持：复习「${s.t}」及之前的错题`, note:`资格冲刺期（到 ${qs.length ? qs[qs.length-1].date.slice(5).replace('-','/') : PAUSE.z.slice(5).replace('-','/')}）数学不学新章节，只保持手感。考完接着往下走` };
+  }
+  if(s.prep){
+    const p = pick(PREP, d, t.slot==='pm' ? 3 : 0);
+    return { title:`考学 · 预热：${p}`, note:`距正式开始还有 ${s.left} 天。年末先把东西备好，轻松一点也没关系` };
+  }
+  const book = s.b ? `｜${s.b}` : '';
+  if(t.slot === 'eve'){
+    if(dow===1 || dow===3) return { title:`考学 · 新知识：${s.t}`, note:`2小时：先看例题，再合上书自己推一遍${book}` };
+    if(dow===2 || dow===4) return { title:`考学 · 练习：${s.t}`, note:'2小时：做10～15道基础题，每道错题写下错因' };
+    if(dow===5) return { title:'考学 · 复习与错题整理', note:`把这周的错题按错因归类，看哪类最多（本周：${s.t}）` };
+    return { title:`考学 · ${s.t}`, note:'2小时' };
+  }
+  if(s.check && t.slot==='am') return { title:`阶段考核：${s.check}`, note:'合上书限时做。没达到的部分，接下来几周的周五和周日上午拿来补，别带着漏洞硬往下走' };
+  if(dow === 6) return t.slot==='am'
+    ? { title:`考学 · 系统学习（3小时）：${s.t}`, note:`把这周的内容从头串一遍${book}` }
+    : { title:'考学 · 习题（2小时）', note:`${s.t} 的综合题，计时做` };
+  return t.slot==='am'
+    ? { title:'考学 · 综合练习（3小时）', note:'混合本周和之前的题，检查是不是真的会了' }
+    : { title:`考学 · 下周预习（2小时）：${s.next}`, note:'只看概念和例题，不求全懂' };
+}
+function eqInfo(d){
+  const days = dayNum(d) - dayNum(startDate());
+  const week = days < 0 ? 1 : Math.floor(days/7) + 1;
+  if(week <= 12){
+    const ph = EQP[Math.floor((week-1)/2)];
+    return { label: days < 0 ? `预热 · ${ph.name}` : `第${week}周 · ${ph.name}`, prompt: pick(ph.list, d, 3) };
+  }
+  const all = EQP.flatMap(p => p.list);
+  return { label:'12周已完成 · 综合练习', prompt: pick(all, d, 3) };
+}
+function resolve(t, d){
+  switch(t.rot){
+    case 'study': return studyTask(t, d);
+    case 'eq':    { const e = eqInfo(d); return { title:`${t.title}：${e.prompt}`, note:e.label }; }
+    case 'work':  return { title:`${t.title}：${pick(WORKSPEAK, d, 5)}`, note:t.note };
+    case 'en':    if(dayNum(d) >= dayNum(parseKey('2027-10-01')) && dayNum(d) <= dayNum(parseKey('2028-06-30'))){
+                    const dw = d.getDay();
+                    return dw===2 || dw===4
+                      ? { title:'英语 · TOEFL：阅读或听力一篇（限时）', note:'东大工学系用 TOEFL 成绩（具体要求以募集要项为准）。错的题看原文找原因' }
+                      : { title:`英语 · TOEFL 口语：${pick(EN, d, 2)}`, note:'按最新题型限时作答，录音听一遍，改一处再说一遍' };
+                  }
+                  return { title:`${t.title}：${pick(EN, d, 2)}`, note:t.note || '一题三遍：直接说 → 整理结构 → 流畅说完' };
+    case 'cnjp':  return { title:`${t.title}：${pick(TOPICS, d, 1)}`, note:'中文写3分钟 → 整理成 结论/理由/例子/补充/总结 → 脱稿说 → 用日语复述（不逐句翻译）' };
+    case 'four':  return { title:`${t.title}：${pick(TOPICS, d, 11)}`, note:'中文200字 · 日语说1～2分钟 · 英语100～150词 · 法语2句。同一个想法，难度各不同' };
+    case 'fr':    { const s = pick(FR, d, 4); return { title:t.title, note:`10分钟语法 · 10分钟听力跟读 · 5分钟 Anki。今日一句：${s[0]}（${s[1]}）` }; }
+    default:      return { title:t.title, note:t.note };
+  }
+}
+const allDated = () => DATED.concat(TODAI_DATED, state.settings.examDate ? [{ date:state.settings.examDate, time:'08:00', cat:'study',
+  title:`${state.settings.examName || '东大修士 笔试'}`, note:'日期是参照2027年度推算的，以募集要项为准。好好吃早饭，带好准考证' }] : []);
+const matchDay = (t, d) => (!t.dow || t.dow.includes(d.getDay())) && (!t.nth || t.nth === Math.ceil(d.getDate()/7));
+function tasksFor(k){
+  const d = parseKey(k), rec = state.days[k];
+  const base = rec && rec.tpl ? rec.tpl : state.templates[dayType(d)];
+  const removed = rec ? rec.removed : [];
+  const dated = allDated().filter(x => x.date === k).map((x,i) => Object.assign({ id:`d-${k}-${i}`, core:true }, x))
+    .filter(x => !removed.includes(x.id));
+  let list = base.filter(t => !removed.includes(t.id) && matchDay(t, d)).concat(dated, rec ? rec.extra : []);
+  if(rec && rec.busy) list = list.filter(t => t.core);
+  return list.slice().sort((a,b) => (a.time||'99').localeCompare(b.time||'99'));
+}
+function progress(k){
+  const list = tasksFor(k), rec = state.days[k];
+  const done = rec ? list.filter(t => rec.done[t.id]).length : 0;
+  return { done, total:list.length, pct: list.length ? done/list.length : 0 };
+}
+const hasSpecial = d => state.templates[dayType(d)].some(t => t.nth && matchDay(t,d)) || !!studyInfo(d).check
+  || allDated().some(x => x.date === keyOf(d)) || qualList().some(q => q.n === dayNum(d));
+
+// ================= 视图状态 =================
+const now = new Date();
+let sel = todayKey();
+let month = new Date(now.getFullYear(), now.getMonth(), 1);
+
+// ================= 顶部 =================
+function renderTop(){
+  const t = new Date();
+  $('#quote').textContent = QUOTES[dayNum(t) % QUOTES.length];
+  const chips = [], s = state.settings;
+  if(s.examDate){
+    const diff = dayNum(parseKey(s.examDate)) - dayNum(t);
+    const name = esc(s.examName || '目标');
+    chips.push(diff >= 0 ? `<span class="chip link" data-open>距 ${name} 还有 <b>${diff}</b> 天</span>`
+                         : `<span class="chip link" data-open>${name} 已过 ${-diff} 天 · 设个新目标？</span>`);
+  } else chips.push(`<span class="chip link" data-open>＋ 设置目标日期</span>`);
+  const nq = qualList().find(q => q.n >= dayNum(t));
+  if(nq) chips.push(`<span class="chip">距 ${esc(nq.short)} 一次 还有 <b>${nq.n - dayNum(t)}</b> 天</span>`);
+  const si = studyInfo(t);
+  if(si.prep) chips.push(`<span class="chip">备考 <b>${si.left}</b> 天后正式开始</span>`);
+  else if(si.phase) chips.push(`<span class="chip">备考第 <b>${si.week}</b> 周 · ${esc(si.phase.t)}</span>`);
+  const ny = new Date(t.getFullYear()+1,0,1), toNy = dayNum(ny) - dayNum(t);
+  if(toNy <= 31) chips.push(`<span class="chip">离 ${ny.getFullYear()} 年还有 <b>${toNy}</b> 天</span>`);
+  $('#chips').innerHTML = chips.join('');
+  $('#chips').querySelectorAll('[data-open]').forEach(el => el.onclick = openSheet);
+}
+
+// ================= 日历 =================
+function renderCal(){
+  const y = month.getFullYear(), m = month.getMonth();
+  $('#monthTitle').textContent = `${y} 年 ${m+1} 月`;
+  const first = new Date(y,m,1), offset = (first.getDay()+6)%7;
+  const n = new Date(y,m+1,0).getDate();
+  const tk = todayKey(), tn = dayNum(new Date()), firstN = dayNum(parseKey(state.firstDay));
+  const C = 2*Math.PI*15;
+  let html = '';
+  for(let i=0;i<offset;i++) html += '<div class="cell blank"></div>';
+  for(let d=1; d<=n; d++){
+    const date = new Date(y,m,d), k = keyOf(date);
+    const future = dayNum(date) > tn;
+    const p = progress(k), rec = state.days[k];
+    const cls = ['cell'];
+    if(dayType(date)==='rest') cls.push('rest');
+    if(future) cls.push('future');
+    if(k===tk) cls.push('today');
+    if(k===sel) cls.push('sel');
+    if(p.total && p.done===p.total) cls.push('full');
+    let ring = '';
+    if((!future && dayNum(date) >= firstN) || p.done){
+      ring = `<svg class="ring" viewBox="0 0 36 36"><circle class="fillc" cx="18" cy="18" r="13" fill="none"/>
+        <circle class="ringbg" cx="18" cy="18" r="15" fill="none" stroke-width="2.6"/>
+        <circle class="ringfg" cx="18" cy="18" r="15" fill="none" stroke-width="2.6" stroke-linecap="round"
+          stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p.pct)}" ${p.done?'':'opacity="0"'}/></svg>`;
+    }
+    const dot = rec && rec.note && rec.note.trim() ? '<span class="notedot"></span>' : '';
+    const mark = hasSpecial(date) ? '<span class="mark"></span>' : '';
+    html += `<button class="${cls.join(' ')}" data-k="${k}" aria-label="${m+1}月${d}日">${ring}<span class="n">${d}</span>${dot}${mark}</button>`;
+  }
+  $('#days').innerHTML = html;
+}
+$('#days').addEventListener('click', e => {
+  const b = e.target.closest('.cell[data-k]'); if(!b) return;
+  sel = b.dataset.k; renderAll();
+  if(window.innerWidth < 900) $('#dayCard').scrollIntoView({behavior:'smooth', block:'start'});
+});
+const shiftMonth = n => { month = new Date(month.getFullYear(), month.getMonth()+n, 1); renderCal(); };
+$('#prevM').onclick = () => shiftMonth(-1);
+$('#nextM').onclick = () => shiftMonth(1);
+$('#thisM').onclick = goToday;
+let tx = null;
+$('#days').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+$('#days').addEventListener('touchend', e => {
+  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
+  if(Math.abs(dx) > 60) shiftMonth(dx < 0 ? 1 : -1);
+});
+function goToday(){ sel = todayKey(); const t = new Date(); month = new Date(t.getFullYear(), t.getMonth(), 1); renderAll(); }
+$('#goToday').onclick = goToday;
+
+// ================= 路线图 =================
+function renderRoad(){
+  const tn = dayNum(new Date());
+  const ym = k => k.slice(0,7).replace('-','.');
+  const span = (a, z) => `${ym(a)}–${a.slice(0,4) === z.slice(0,4) ? z.slice(5,7) : z.slice(2,7).replace('-','.')}`;
+  const stOf = (a, z) => tn > dayNum(parseKey(z)) ? 'past' : tn >= dayNum(parseKey(a)) ? 'now' : '';
+  const rows = PHASES.map(p => {
+    const ck = Object.keys(CHECKS).find(k => dayNum(parseKey(k)) === dayNum(parseKey(p.z)) + 1);
+    const chk = ck ? `<small>${ck.slice(5).replace('-','/')}：${CHECKS[ck].split(' · ')[0]}</small>` : '';
+    return { n: dayNum(parseKey(p.a)), html:`<div class="phase ${stOf(p.a, p.z)}"><span class="dt">${span(p.a, p.z)}</span><span>${p.t}${chk}</span></div>` };
+  });
+  const qs = qualList();
+  if(qs.length && state.settings.qualStart){
+    const a = state.settings.qualStart, z = qs[qs.length-1].date;
+    rows.push({ n: dayNum(parseKey(a)), html:`<div class="phase ${stOf(a, z)}"><span class="dt">${span(a, z)}</span><span>资格：${qs.map(q => `${esc(q.short)} 一次 ${q.date.slice(5).replace('-','/')}`).join(' · ')}<small>5月起冲刺，数学只做保持</small></span></div>` });
+  }
+  TODAI_DATED.filter(x => /出願|研究室/.test(x.title)).forEach(x =>
+    rows.push({ n: dayNum(parseKey(x.date)), html:`<div class="phase ${tn > dayNum(parseKey(x.date)) ? 'past' : ''}"><span class="dt">${ym(x.date)}</span><span>${esc(x.title.replace('（预计这几天开始）','（预计 5月底～6月初）'))}</span></div>` }));
+  let html = rows.sort((x,y) => x.n - y.n).map(r => r.html).join('');
+  const t = new Date();
+  if(t.getFullYear() <= 2027){
+    const q = t.getFullYear() < 2027 ? 0 : Math.floor(t.getMonth()/3);
+    html = `<div class="phase now"><span class="dt">2027 Q${q+1}</span><span>本季度：${Q2027[q]}</span></div>` + html;
+  }
+  if(state.settings.examDate) html += `<div class="phase"><span class="dt">${ym(state.settings.examDate)}</span><span>${esc(state.settings.examName||'目标')}</span></div>`;
+  html += `<div class="phase"><span class="dt">2029.04</span><span>东大工科修士 入学</span></div>`;
+  $('#phases').innerHTML = html;
+}
+
+// ================= 当天 =================
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderDay(){
+  const d = parseKey(sel), rec = state.days[sel];
+  const diff = dayNum(d) - dayNum(new Date());
+  const rel = diff===0 ? '今天' : diff===1 ? '明天' : diff===-1 ? '昨天' : diff>0 ? `${diff} 天后` : `${-diff} 天前`;
+  $('#dTitle').textContent = `${d.getMonth()+1}月${d.getDate()}日`;
+  $('#dSub').textContent = `星期${WD[d.getDay()]} · ${isHoliday(d)?'年末年始':dayType(d)==='rest'?'休息日':'工作日'} · ${rel}`;
+  $('#goToday').style.display = diff===0 ? 'none' : '';
+  const busy = !!(rec && rec.busy);
+  $('#busyBtn').classList.toggle('on', busy);
+  $('#busyHint').hidden = !busy;
+
+  // 本周重点
+  const si = studyInfo(d), ei = eqInfo(d);
+  const studyLine = si.prep ? `预热期 · 距正式开始 ${si.left} 天`
+    : `${si.phase ? si.phase.t : ''} · 本周：${si.t}`;
+  const nq = qualList().find(q => q.n >= dayNum(d));
+  const qualOn = nq && dayNum(d) >= dayNum(parseKey(state.settings.qualStart || '9999-01-01'));
+  const sprintOn = qualOn && inPause(d);
+  const qualLine = qualOn ? `${sprintOn ? '冲刺期' : '每周6小时'} · ${qualList().filter(q => q.n >= dayNum(d)).map(q => `${q.short} 一次还有 ${q.n - dayNum(d)} 天`).join(' · ')}` : '';
+  $('#focus').innerHTML =
+    `<div><span class="k" style="--c:var(--study)">考学</span><span>${esc(sprintOn ? `数学保持中（停在：${si.t}）` : studyLine)}</span></div>
+     ${qualOn ? `<div><span class="k" style="--c:var(--qual)">资格</span><span>${esc(qualLine)}</span></div>` : ''}
+     <div><span class="k" style="--c:var(--eq)">情商</span><span>${esc(ei.label)}</span></div>
+     <div><span class="k" style="--c:var(--speak)">语言</span><span>中文练思维 · 日语练自然 · 英语练输出 · 法语打基础</span></div>`;
+
+  const p = progress(sel);
+  $('#pBar').style.width = (p.pct*100) + '%';
+  $('#pTxt').textContent = `${p.done} / ${p.total}`;
+
+  const list = tasksFor(sel);
+  const groups = [['早晨',[]],['白天',[]],['晚上',[]],['随时',[]]];
+  list.forEach(t => groups[!t.time ? 3 : t.time < '09:00' ? 0 : t.time < '18:00' ? 1 : 2][1].push(t));
+  let html = '';
+  groups.forEach(([name, ts]) => {
+    if(!ts.length) return;
+    html += `<div class="period"><h4>${name}</h4>`;
+    ts.forEach(t => {
+      const done = rec && rec.done[t.id];
+      const r = resolve(t, d);
+      const cat = CATS[r.cat || t.cat] || CATS.life;
+      html += `<div class="task ${done?'done':''}" style="--c:var(${cat.v})" data-id="${t.id}">
+        <button class="chk" data-act="tog" aria-label="完成">${CHECK}</button>
+        <div class="tbody" data-act="tog">
+          <div class="tline"><span class="ttime">${t.time||''}</span><span class="ttitle">${esc(r.title)}</span><span class="tag">${cat.name}</span></div>
+          ${r.note ? `<div class="tnote">${esc(r.note)}</div>` : ''}
+        </div>
+        <button class="tdel" data-act="del" aria-label="这一天不做这项" title="这一天不做这项">✕</button>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  $('#taskList').innerHTML = html || '<div class="empty">这一天还空着，加点什么吧。</div>';
+  const note = $('#note');
+  if(document.activeElement !== note) note.value = rec ? rec.note : '';
+}
+
+$('#taskList').addEventListener('click', e => {
+  const actEl = e.target.closest('[data-act]'); if(!actEl) return;
+  const id = actEl.closest('.task').dataset.id;
+  const rec = ensureRec(sel);
+  if(actEl.dataset.act === 'tog'){
+    const before = progress(sel);
+    if(rec.done[id]) delete rec.done[id]; else rec.done[id] = true;
+    save(); renderAll();
+    const after = progress(sel);
+    if(rec.done[id]){
+      const r = actEl.getBoundingClientRect();
+      if(after.done === after.total && before.done < before.total){
+        burst(r.left + 14, r.top + 14, 28);
+        toast(sel === todayKey() ? '今天全部完成，日日是好日 🌿' : '这一天全部完成 🌿');
+      } else burst(r.left + 14, r.top + 14, 8);
+    }
+  } else if(actEl.dataset.act === 'del'){
+    const i = rec.extra.findIndex(t => t.id === id);
+    if(i >= 0) rec.extra.splice(i,1); else rec.removed.push(id);
+    delete rec.done[id];
+    save(); renderAll(); toast('这一天先不做这项');
+  }
+});
+$('#busyBtn').onclick = () => {
+  const rec = ensureRec(sel); rec.busy = !rec.busy; save(); renderAll();
+  if(rec.busy) toast('只保留核心项，照顾好自己');
+};
+
+$('#addCat').innerHTML = Object.entries(CATS).map(([k,c]) => `<option value="${k}">${c.name}</option>`).join('');
+$('#addForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const title = $('#addTitle').value.trim(); if(!title) return;
+  ensureRec(sel).extra.push({ id:'x'+uid(), time:$('#addTime').value, cat:$('#addCat').value, title, note:'', core:true });
+  $('#addTitle').value = ''; save(); renderAll();
+});
+let noteTimer;
+$('#note').addEventListener('input', e => {
+  clearTimeout(noteTimer);
+  const k = sel, v = e.target.value;
+  noteTimer = setTimeout(() => { ensureRec(k).note = v; save(); renderCal(); }, 300);
+});
+
+// ================= 统计 =================
+function renderStats(){
+  const t = new Date();
+  const firstN = dayNum(parseKey(state.firstDay));
+  let streak = 0;
+  for(let i = 0; i < 3650; i++){
+    const d = addDays(t, -i);
+    if(dayNum(d) < firstN) break;
+    if(progress(keyOf(d)).pct >= 0.8) streak++; else if(i > 0) break;
+  }
+  let mDone = 0, mTotal = 0;
+  for(let d = 1; d <= t.getDate(); d++){
+    const date = new Date(t.getFullYear(), t.getMonth(), d);
+    if(dayNum(date) < firstN) continue;
+    const p = progress(keyOf(date)); mDone += p.done; mTotal += p.total;
+  }
+  // 本周（周一开始）考学小时
+  let hours = 0;
+  const mon = addDays(t, -((t.getDay()+6)%7));
+  for(let i = 0; i < 7; i++){
+    const k = keyOf(addDays(mon,i)), rec = state.days[k];
+    if(rec) tasksFor(k).forEach(x => {
+      if(!rec.done[x.id] || x.cat !== 'study') return;
+      const r = resolve(x, parseKey(k));
+      hours += r.hours !== undefined ? r.hours : (x.hours || 1);
+    });
+  }
+  const agg = {}; Object.keys(CATS).forEach(c => agg[c] = [0,0]);
+  for(let i = 0; i < 30; i++){
+    const d = addDays(t, -i);
+    if(dayNum(d) < firstN) break;
+    const k = keyOf(d), rec = state.days[k];
+    tasksFor(k).forEach(x => { const a = agg[resolve(x, d).cat || x.cat] || agg.life; a[1]++; if(rec && rec.done[x.id]) a[0]++; });
+  }
+  $('#sStreak').textContent = streak;
+  $('#sMonth').textContent = mTotal ? Math.round(mDone/mTotal*100) + '%' : '0%';
+  $('#sHours').textContent = hours + '/20';
+  $('#bars').innerHTML = Object.entries(CATS).map(([k,c]) => {
+    const [a,b] = agg[k], pc = b ? Math.round(a/b*100) : 0;
+    return `<div class="bar"><span>${c.name}</span><div class="t"><i style="width:${pc}%;background:var(${c.v})"></i></div><span class="p">${b?pc+'%':'—'}</span></div>`;
+  }).join('');
+}
+
+function renderAll(){ renderTop(); renderCal(); renderRoad(); renderDay(); renderStats(); }
+
+// ================= 设置 =================
+let tplTab = 'work';
+function openSheet(){
+  $('#examName').value = state.settings.examName;
+  $('#examDate').value = state.settings.examDate;
+  $('#qualStart').value = state.settings.qualStart || '';
+  (state.settings.quals || []).forEach(q => { const i = $(`#qualForm [data-q="${q.id}"]`); if(i) i.value = q.date || ''; });
+  $('#restDays').innerHTML = [1,2,3,4,5,6,0].map(i =>
+    `<label><input type="checkbox" value="${i}" ${state.settings.restDays.includes(i)?'checked':''}>周${WD[i]}</label>`).join('');
+  renderTpl();
+  $('#mask').classList.add('on'); $('#sheet').classList.add('on');
+}
+function closeSheet(){ $('#mask').classList.remove('on'); $('#sheet').classList.remove('on'); renderAll(); }
+$('#openSet').onclick = openSheet;
+$('#closeSet').onclick = closeSheet;
+$('#mask').onclick = closeSheet;
+$('#examName').oninput = e => { state.settings.examName = e.target.value; save(); };
+$('#examDate').onchange = e => { state.settings.examDate = e.target.value; save(); };
+$('#qualStart').onchange = e => { state.settings.qualStart = e.target.value; save(); };
+$('#qualForm').addEventListener('change', e => {
+  const id = e.target.dataset.q; if(!id) return;
+  const q = (state.settings.quals || []).find(x => x.id === id); if(q){ q.date = e.target.value; save(); }
+});
+$('#restDays').addEventListener('change', () => {
+  state.settings.restDays = [...$('#restDays').querySelectorAll('input:checked')].map(i => +i.value); save();
+});
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  tplTab = b.dataset.t;
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  renderTpl();
+});
+function tplMeta(t){
+  const m = [];
+  if(t.dow) m.push('仅' + t.dow.map(x => '周'+WD[x]).join('、') + (t.nth ? `（每月第${t.nth}个）` : ''));
+  if(t.rot) m.push('自动换内容');
+  if(t.core) m.push('忙碌日也保留');
+  return m.length ? `<small>${m.join(' · ')}</small>` : '';
+}
+function renderTpl(){
+  const list = state.templates[tplTab];
+  const opts = v => Object.entries(CATS).map(([k,c]) => `<option value="${k}" ${k===v?'selected':''}>${c.name}</option>`).join('');
+  $('#tplList').innerHTML = list.map((t,i) => `
+    <div class="trow" data-i="${i}">
+      <input class="inp" type="time" data-f="time" value="${t.time||''}">
+      <input class="inp" data-f="title" value="${esc(t.title)}">
+      <select class="inp" data-f="cat">${opts(t.cat)}</select>
+      <button class="x" data-del aria-label="删除">✕</button>
+      ${tplMeta(t)}
+    </div>`).join('');
+}
+$('#tplList').addEventListener('input', e => {
+  const row = e.target.closest('.trow'); if(!row || !e.target.dataset.f) return;
+  state.templates[tplTab][+row.dataset.i][e.target.dataset.f] = e.target.value; save();
+});
+$('#tplList').addEventListener('click', e => {
+  if(!e.target.closest('[data-del]')) return;
+  state.templates[tplTab].splice(+e.target.closest('.trow').dataset.i, 1); save(); renderTpl();
+});
+$('#tplAdd').onclick = () => {
+  state.templates[tplTab].push({ id:'t'+uid(), time:'', cat:'life', title:'新的一项', note:'' });
+  save(); renderTpl();
+  const inputs = $('#tplList').querySelectorAll('[data-f=title]'); const last = inputs[inputs.length-1];
+  last.focus(); last.select();
+};
+$('#tplReset').onclick = () => {
+  if(!confirm('把工作日和休息日模板恢复成推荐版本？打过勾的日子不受影响。')) return;
+  state.templates = defaultTemplates(); save(); renderTpl();
+};
+$('#exp').onclick = () => {
+  const blob = new Blob([JSON.stringify(state, null, 1)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `日日是好日-备份-${todayKey()}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$('#imp').onclick = () => $('#impFile').click();
+$('#impFile').onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if(!d.templates || !d.days || !d.settings) throw 0;
+    if(!confirm('导入会覆盖这台设备上现在的数据，确定吗？')) return;
+    localStorage.setItem(STORE, JSON.stringify(d)); location.reload();
+  } catch(err){ alert('这个文件不是本日程表的备份。'); }
+  e.target.value = '';
+};
+$('#reset').onclick = () => {
+  if(!confirm('清空所有打勾记录、日记和自定义模板？这一步不能撤销。')) return;
+  state = fresh(); save(); closeSheet(); toast('已重置');
+};
+
+// ================= 小反馈 =================
+let toastTimer;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
+}
+function burst(x, y, n){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const colors = Object.values(CATS).map(c => getComputedStyle(document.documentElement).getPropertyValue(c.v));
+  for(let i = 0; i < n; i++){
+    const s = document.createElement('span'); s.className = 'burst';
+    const a = Math.random()*Math.PI*2, dist = 30 + Math.random()*(n > 10 ? 120 : 40);
+    s.style.cssText = `left:${x}px;top:${y}px;background:${colors[i%colors.length]};--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist}px;--rot:${Math.random()*360}deg`;
+    document.body.appendChild(s); setTimeout(() => s.remove(), 950);
+  }
+}
+
+// 过了午夜自动切到新的一天
+let lastToday = todayKey();
+function checkDay(){ const k = todayKey(); if(k !== lastToday){ if(sel === lastToday) sel = k; lastToday = k; renderAll(); } }
+setInterval(checkDay, 60000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden) checkDay(); });
+
+save();
+renderAll();
+if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
