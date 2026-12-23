@@ -170,6 +170,71 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .hint{font-size:12px;color:var(--sub);margin-top:8px}
 
+[hidden]{display:none !important}
+/* 今天状态 */
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:none;background:transparent;padding:6px 10px;font-size:13px;color:var(--sub)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+/* 现在 */
+.now{margin-top:12px;border:2px solid var(--c);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--c) 6%,var(--card))}
+.now .lbl{font-size:12px;color:var(--c);letter-spacing:.15em;font-weight:700}
+.now .tt{font-size:17px;font-weight:700;line-height:1.4}
+.now .row{display:flex;gap:8px;flex-wrap:wrap}
+.now .row .btn{padding:8px 14px;font-size:14px}
+.now .nx{font-size:13px;color:var(--sub)}
+.task.cur{background:color-mix(in srgb,var(--c) 9%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.tfoc{font-size:11px;color:var(--c);margin-left:2px}
+/* 菜单 */
+.menu{position:fixed;z-index:25;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px;min-width:180px}
+.menu button{display:block;width:100%;text-align:left;border:none;background:transparent;padding:10px 12px;border-radius:10px;font-size:14px}
+.menu button:hover{background:var(--soft)}
+/* 错因 */
+.errs{margin-top:18px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px}
+.errs h5{margin:0 0 8px;font-size:13px;color:var(--sub);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.errs h5 button{border:none;background:transparent;color:var(--sub);font-size:12px;text-decoration:underline}
+.chipbtn{border:1px solid var(--line);background:transparent;border-radius:99px;padding:5px 12px;font-size:13px;margin:0 6px 6px 0}
+.chipbtn b{color:var(--accent);margin-left:4px}
+/* 心情 */
+.moods{display:flex;gap:6px 16px;flex-wrap:wrap;margin:8px 0 4px;align-items:center;font-size:13px;color:var(--sub)}
+.moods .grp{display:flex;gap:2px;align-items:center}
+.moods .grp span{margin-right:4px}
+.moods button{border:1px solid transparent;background:transparent;font-size:20px;line-height:1;padding:4px;border-radius:10px;filter:grayscale(1);opacity:.5}
+.moods button.on{filter:none;opacity:1;border-color:var(--line);background:var(--soft)}
+/* 热力图 */
+.heatwrap{margin:16px 0 4px}
+.heatwrap .lab{font-size:12px;color:var(--sub);margin-bottom:6px;display:flex;justify-content:space-between}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,10px);grid-auto-columns:10px;gap:3px;overflow-x:auto}
+.heat i{border-radius:2px;background:var(--soft);display:block}
+.heat i.l1{background:color-mix(in srgb,var(--life) 30%,var(--soft))}
+.heat i.l2{background:color-mix(in srgb,var(--life) 55%,var(--soft))}
+.heat i.l3{background:color-mix(in srgb,var(--life) 80%,var(--soft))}
+.heat i.l4{background:var(--life)}
+.heat i.x{visibility:hidden}
+.heat i.t{outline:2px solid var(--ink);outline-offset:-1px}
+.moodline{display:flex;gap:3px;margin-top:6px}
+.moodline i{flex:1;height:18px;border-radius:3px;background:var(--soft);display:block}
+.errstat{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.7}
+.errstat b{color:var(--ink)}
+.stats .row3{grid-template-columns:repeat(4,1fr)}
+@media (max-width:420px){ .stats .row3{grid-template-columns:repeat(2,1fr)} }
+/* 专注计时 */
+.timer{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.timer .tt{font-size:16px;color:var(--sub);max-width:520px;line-height:1.5}
+.timer .clock{font-size:80px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1}
+.timer .tbar{width:min(320px,80vw);height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.timer .tbar i{display:block;height:100%;background:var(--study);transition:width 1s linear}
+.timer .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.timer .len button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 14px}
+.timer .len button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timer .sub{font-size:13px;color:var(--sub)}
+/* 模板里选星期 */
+.dows{grid-column:1/-1;display:flex;gap:3px;flex-wrap:wrap;margin:-2px 0 6px}
+.dows button{border:1px solid var(--line);background:transparent;border-radius:8px;font-size:12px;padding:2px 7px;color:var(--sub)}
+.dows button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tips{font-size:13px;line-height:1.8;color:var(--ink);padding-left:18px;margin:0}
+.tips li{margin-bottom:2px}
+.calhead .nav button.small{font-size:12px}
+
 /* toast & burst */
 .toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-140%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:30;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .2s;white-space:nowrap;opacity:0;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
@@ -198,9 +263,10 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
         <div class="calhead">
           <h2 class="serif" id="monthTitle"></h2>
           <div class="nav">
-            <button id="prevM" aria-label="上个月">‹</button>
+            <button id="calToggle" class="small" hidden>展开月历</button>
+            <button id="prevM" aria-label="上一页">‹</button>
             <button id="thisM">今天</button>
-            <button id="nextM" aria-label="下个月">›</button>
+            <button id="nextM" aria-label="下一页">›</button>
           </div>
         </div>
         <div class="dow"><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div><div>日</div></div>
@@ -219,9 +285,13 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
           <div class="stat"><div class="v" id="sStreak">0</div><div class="l">连续达标天</div></div>
           <div class="stat"><div class="v" id="sMonth">0%</div><div class="l">本月完成率</div></div>
           <div class="stat"><div class="v" id="sHours">0</div><div class="l">本周学习小时</div></div>
+          <div class="stat"><div class="v" id="sFocus">0</div><div class="l">本周专注计时</div></div>
         </div>
         <div class="bars" id="bars"></div>
-        <p class="hint">达标 = 当天完成 80% 以上（很忙的日子只算核心项）。分类统计最近 30 天。学习小时按打勾的学习块计算（考学＋资格），目标每周 20 小时。</p>
+        <div class="heatwrap"><div class="lab"><span>最近半年</span><span>浅 → 深 = 完成度</span></div><div class="heat" id="heat"></div></div>
+        <div class="heatwrap"><div class="lab"><span>最近30天心情</span><span id="moodAvg"></span></div><div class="moodline" id="moodline"></div></div>
+        <div class="errstat" id="errStat"></div>
+        <p class="hint">达标 = 当天完成 80% 以上（晚下班、很累的日子按调整后的项目算）。分类统计最近 30 天。学习小时：打勾的学习块按计划时长算，用了专注计时的按实际时长算，取较大的那个。目标每周 20 小时。</p>
       </div>
     </div>
 
@@ -232,14 +302,18 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
           <div class="w" id="dSub"></div>
         </div>
         <div class="acts">
-          <button class="todaybtn" id="busyBtn" title="只保留核心项">今天很忙</button>
+          <div class="seg" id="modeSeg" role="group" aria-label="今天的状态">
+            <button data-m="normal">正常</button><button data-m="late">晚下班</button><button data-m="tired">很累</button>
+          </div>
           <button class="todaybtn" id="goToday">回到今天</button>
         </div>
       </div>
+      <div class="now" id="nowCard" hidden></div>
       <div class="focus" id="focus"></div>
       <div class="prog"><div class="t"><i id="pBar"></i></div><div class="c" id="pTxt"></div></div>
-      <p class="busyhint" id="busyHint" hidden>忙碌模式：只保留法语、英语、表达和睡眠。累了就少做一点，但别断。</p>
+      <p class="busyhint" id="busyHint" hidden></p>
       <div id="taskList"></div>
+      <div class="errs" id="errPanel" hidden></div>
       <form class="addrow" id="addForm">
         <input class="inp" type="time" id="addTime" aria-label="时间">
         <input class="inp" type="text" id="addTitle" placeholder="给这一天加一件事…" autocomplete="off">
@@ -247,8 +321,9 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
         <button class="btn" type="submit">添加</button>
       </form>
       <div class="journal">
-        <label for="note">今天一句话</label>
-        <textarea class="inp" id="note" placeholder="今天最想记住的一件事 / 一个情绪和它的原因 / 明天的第一步"></textarea>
+        <label for="note">今天的状态和一句话</label>
+        <div class="moods" id="moods"></div>
+        <textarea class="inp" id="note"></textarea>
       </div>
     </div>
   </div>
@@ -257,6 +332,18 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
 <div class="mask" id="mask"></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="设置">
   <h2 class="serif">设置</h2>
+  <section>
+    <h3>怎么用最顺手</h3>
+    <ul class="tips">
+      <li><b>打开先看最上面的「现在」</b>：只做这一件，做完点「完成」，它会自动跳到下一件。</li>
+      <li><b>7点后才下班</b>，点右上角「晚下班」：跑步自动去掉，晚上学习改成1小时。</li>
+      <li><b>真的很累</b>，点「很累」：只留法语、英语、表达和睡觉。少做一点，但别断。</li>
+      <li>学习时点「开始专注」计时，做错题时在下面的「错因」点 +1，周五复习时就能看出最常错在哪。</li>
+      <li>今天做不完的事，点右边「⋯ → 挪到明天」，不用有负罪感。</li>
+      <li>在手机上左右滑动当天的列表可以切换日期；月历默认收成一周，点「展开月历」看整月。</li>
+      <li>每个月点一次「导出备份」，换手机、清缓存都不怕。</li>
+    </ul>
+  </section>
   <section>
     <h3>东大笔试</h3>
     <div class="f2">
@@ -294,11 +381,24 @@ header.top{display:flex;align-items:flex-start;justify-content:space-between;gap
       <button class="btn danger" id="reset">全部重置</button>
       <input type="file" id="impFile" accept="application/json,.json" hidden>
     </div>
-    <p class="hint">数据只存在这台设备的浏览器里。电脑和手机之间不会自动同步，可以用导出 / 导入来搬。</p>
+    <p class="hint">数据只存在这台设备的浏览器里。电脑和手机之间不会自动同步，可以用导出 / 导入来搬。<span id="backupInfo"></span></p>
   </section>
   <section><button class="btn" id="closeSet" style="width:100%">完成</button></section>
 </div>
 <div class="toast" id="toast"></div>
+<div class="menu" id="menu" hidden></div>
+<div class="timer" id="timer" hidden>
+  <div class="tt" id="tmTitle"></div>
+  <div class="clock" id="tmClock">25:00</div>
+  <div class="tbar"><i id="tmBar"></i></div>
+  <div class="row len" id="tmLen"><button data-l="25">25分钟</button><button data-l="45">45分钟</button><button data-l="60">60分钟</button></div>
+  <div class="row">
+    <button class="btn" id="tmStart">开始</button>
+    <button class="btn ghost" id="tmStop">结束并记录</button>
+    <button class="btn ghost" id="tmClose">关闭</button>
+  </div>
+  <div class="sub" id="tmSub">手机锁屏也没关系，回来时会按真实时间继续算。到点会震动、响一声。</div>
+</div>
 
 <script>
 // ================= 分类 =================
@@ -568,30 +668,32 @@ const Q2027 = ['明确方向：确定职业目标、读研意向和资格考试�
 function T(id,time,cat,title,note,extra){ return Object.assign({id,time,cat,title,note:note||''},extra||{}); }
 function defaultTemplates(){ return {
   work:[
-    T('a01','06:45','life','起床 · 一杯温水，先不看手机','睁眼后的前10分钟留给自己'),
-    T('a02','07:00','speak','法语 · 25分钟','',{rot:'fr', core:true}),
-    T('a03','08:00','speak','通勤 · 听一段 NHK 新闻','记住其中一个观点，晚上可以拿来复述'),
-    T('a04','08:50','work','写下今天工作最重要的1件事','先做它，再回邮件'),
-    T('a05','10:00','speak','工作中的日语','',{rot:'work'}),
-    T('a06','12:30','speak','英语 · 2分钟口语','一题三遍：直接说 → 整理结构 → 流畅说完',{rot:'en', core:true}),
-    T('a07','14:00','eq','情商练习','',{rot:'eq'}),
-    T('a08','17:45','work','下班前3行复盘','完成了什么 / 卡在哪 / 明天第一步'),
-    T('a09','18:50','life','跑步 30分钟','以能长期坚持为准，不拼速度',{dow:[2,4]}),
-    T('a10','19:30','life','好好吃晚饭',''),
-    T('a11','20:00','study','考学 · 2小时','',{rot:'study', slot:'eve', hours:2}),
-    T('a12','22:05','speak','先写后说（15分钟）','',{rot:'cnjp', core:true}),
-    T('a13','22:30','eq','睡前只答3个问题','我有没有尊重对方？有没有表达真实想法？下次最值得改的一件事？答完就停'),
-    T('a14','23:00','life','放下手机，睡觉','明天的你会感谢现在的你',{core:true}),
+    // 6点多起床、6:40～6:55出门、7点前下班的话8:30到家吃完饭、9点能跑步、11点多上床
+    T('c01','06:10','life','起床 · 一杯温水，先不看手机','出门前的时间留给洗漱和早饭，不安排学习'),
+    T('c02','06:55','speak','通勤 · 法语25分钟','',{rot:'fr', core:true}),
+    T('c03','07:25','speak','通勤 · 听一段 NHK 新闻','记住其中一个观点，回家路上的「先写后说」可以用'),
+    T('c04','08:00','work','到公司 · 写下今天最重要的1件事','先做它，再回邮件'),
+    T('c05','10:00','speak','工作中的日语','',{rot:'work'}),
+    T('c06','12:30','speak','英语 · 2分钟口语','一题三遍：直接说 → 整理结构 → 流畅说完',{rot:'en', core:true}),
+    T('c07','14:00','eq','情商练习','',{rot:'eq'}),
+    T('c08','18:30','work','下班前3行复盘','完成了什么 / 卡在哪 / 明天第一步。争取7点前走'),
+    T('c09','19:10','speak','回家路上 · 先写后说','',{rot:'cnjp', core:true}),
+    T('c10','20:15','life','到家 · 好好吃晚饭','',{}),
+    T('c11','21:00','life','跑步 30分钟','7点后才下班的话就跳过（点 ✕），学习提前开始。这周没跑够的，周日补',{dow:[2,4]}),
+    T('c12','21:00','study','考学 · 2小时','',{rot:'study', slot:'eve', hours:2, dow:[1,3,5]}),
+    T('c13','21:40','study','考学 · 1.5小时','',{rot:'study', slot:'eve', hours:1.5, dow:[2,4]}),
+    T('c14','23:00','eq','睡前只答3个问题','我有没有尊重对方？有没有表达真实想法？下次最值得改的一件事？答完就停'),
+    T('c15','23:15','life','上床，放下手机','工作日只睡7个小时左右，困了就早点睡，别硬撑',{core:true}),
   ],
   rest:[
-    T('b01','08:00','life','自然醒（不晚于8:30）','作息别和工作日差太多'),
+    T('b01','08:00','life','起床（23点睡、8点起）','睡够9个小时，把工作日的觉补回来'),
     T('b02','08:40','speak','法语 · 25分钟','',{rot:'fr', core:true}),
-    T('b03','09:15','study','考学 · 上午3小时','',{rot:'study', slot:'am', hours:3}),
+    T('b03','09:30','study','考学 · 上午3小时','',{rot:'study', slot:'am', hours:3}),
     T('b04','12:30','life','午饭，离开书桌','',{}),
     T('b05','14:00','life','跑步 / 运动','这周的第3次',{dow:[6]}),
-    T('b06','14:00','life','出门走走，或者什么都不做','自我成长不等于每一分钟都必须产生价值',{dow:[0]}),
-    T('b07','15:30','study','考学 · 下午2小时','',{rot:'study', slot:'pm', hours:2}),
-    T('b08','17:45','speak','一题四语（20分钟）','',{rot:'four', core:true}),
+    T('b06','14:00','life','出门走走，或者什么都不做','这周跑步不到3次的话，就去跑一次。自我成长不等于每一分钟都必须产生价值',{dow:[0]}),
+    T('b07','15:30','study','考学 · 下午2.5小时','',{rot:'study', slot:'pm', hours:2.5}),
+    T('b08','18:15','speak','一题四语（20分钟）','',{rot:'four', core:true}),
     T('b09','19:00','life','做一件不为成就的事','做饭、看电影、逛书店、画画……什么都行',{dow:[6]}),
     T('b10','20:00','eq','联系一位朋友或家人','不为什么，就问一句最近好吗',{dow:[6]}),
     T('b11','20:30','life','记账 · 应急资金进度','目标：存够6个月必要生活费，再考虑 NISA',{dow:[6], nth:1}),
@@ -621,7 +723,7 @@ const pick = (arr, d, salt) => arr[((dayNum(d)*7 + salt) % arr.length + arr.leng
 
 // ================= 数据 =================
 const STORE = 'nichinichi-v1';
-const VERSION = 4;
+const VERSION = 5;
 const DEFAULT_QUALS = () => ({
   quals:[ {id:'den', name:'1級電気工事施工管理', short:'電気', date:'2027-07-11'},
           {id:'ken', name:'1級建築施工管理',     short:'建築', date:'2027-07-18'} ],
@@ -640,6 +742,12 @@ if(state.version === 2){
 if(state.version === 3){
   // 第三版 → 第四版：倒计时改成东大笔试（如果还是旧的默认值）
   if(state.settings.examDate === '2029-04-01'){ state.settings.examName = DEFAULT_SETTINGS.examName; state.settings.examDate = DEFAULT_SETTINGS.examDate; }
+  state.version = 4;
+}
+if(state.version === 4){
+  // 第四版 → 第五版：按真实作息换模板。还没打过勾的日子用新模板，打过勾的保持原样
+  state.templates = defaultTemplates();
+  Object.values(state.days).forEach(r => { if(!r.done || !Object.keys(r.done).length){ delete r.tpl; r.removed = []; } });
   state.version = VERSION;
 }
 if(state.version !== VERSION){
@@ -655,11 +763,29 @@ const save = () => localStorage.setItem(STORE, JSON.stringify(state));
 const isHoliday = d => (d.getMonth()===11 && d.getDate()>=29) || (d.getMonth()===0 && d.getDate()<=3);
 const dayType = d => (state.settings.restDays.includes(d.getDay()) || isHoliday(d)) ? 'rest' : 'work';
 function ensureRec(k){
-  if(!state.days[k]) state.days[k] = { done:{}, extra:[], removed:[], note:'', busy:false };
+  if(!state.days[k]) state.days[k] = { done:{}, extra:[], removed:[], note:'' };
   const r = state.days[k];
   // 第一次在某天操作时，把当时的模板存下来，之后改模板不会影响这一天
   if(!r.tpl) r.tpl = clone(state.templates[dayType(parseKey(k))]);
+  if(!r.errs) r.errs = {};
+  if(!r.focus) r.focus = {};
   return r;
+}
+// 今天的状态：正常 / 晚下班（去掉跑步，晚上学习1小时）/ 很累（只留核心项）
+const modeOf = rec => !rec ? 'normal' : (rec.mode || (rec.busy ? 'tired' : 'normal'));
+const isRun = t => t.skipLate || /跑步/.test(t.title || '');
+const ERR_CAUSES = ['概念没懂','公式记错','计算失误','审题不清','没有思路','粗心'];
+const MOODS = ['😣','😕','😐','🙂','😄'];
+const ENERGY = ['🪫','▁','▃','▅','🔋'];
+const focusable = cat => cat === 'study' || cat === 'qual' || cat === 'speak';
+// 一周（周一开始）的错因合计
+function weekErrs(d){
+  const mon = addDays(d, -((d.getDay()+6)%7)), sum = {};
+  for(let i = 0; i < 7; i++){
+    const r = state.days[keyOf(addDays(mon,i))];
+    if(r && r.errs) Object.entries(r.errs).forEach(([c,n]) => { if(n) sum[c] = (sum[c]||0) + n; });
+  }
+  return Object.entries(sum).sort((a,b) => b[1]-a[1]);
 }
 
 // ================= 进度计算 =================
@@ -713,7 +839,8 @@ function qualPlan(d, slot){
   if(dow===0) return slot==='am' ? { q: odd ? A : B, kind:'mock' } : { q: odd ? B : A, kind:'past' };
   return null;
 }
-function qualTask(p, d, slot){
+function qualTask(p, d, slot, h){
+  h = h || 2;
   const q = p.q, list = SUBJ[q.id] || [{t:'過去問'}];
   const sub = list[((dayNum(d) * 5 + (slot==='pm'?3:0)) % list.length + list.length) % list.length];
   const tag = `${q.short}`;
@@ -723,15 +850,17 @@ function qualTask(p, d, slot){
       ? { title:'考完了，今天什么都不学', note:'不急着对答案。好好吃一顿，早点睡', cat:'qual', hours:0 }
       : { title:`考试日：${q.name} 第一次検定`, note:'带好受検票、身份证件和文具，提前到考场', cat:'qual', hours:0 };
     case 'final': return { title:`${tag} · 考前冲刺：${sub.t}`, note:`还有 ${left} 天。只做过去问和错题，不再开新书，早点睡`, cat:'qual' };
-    case 'mock': return { title:`${tag} · 模拟考（3小时）`, note:'按正式考试的时间整套做一年份过去问，对完答案只看错题', cat:'qual' };
-    case 'past': return { title:`${tag} · 過去問（2小时）：${sub.t}`, note:'计时做，错题按科目记下来' + (sub.o ? '。管工事一次学过，以复习为主' : ''), cat:'qual' };
-    default:     return { title:`${tag} · ${sub.t}`, note:'2小时：看教材这一章，再做对应的过去问' + (sub.o ? '。管工事一次学过，可以少花时间' : ''), cat:'qual' };
+    case 'mock': return { title:`${tag} · 模拟考（${h}小时）`, note:'按正式考试的时间整套做一年份过去问，对完答案只看错题', cat:'qual' };
+    case 'past': return { title:`${tag} · 過去問（${h}小时）：${sub.t}`, note:'计时做，错题按科目记下来' + (sub.o ? '。管工事一次学过，以复习为主' : ''), cat:'qual' };
+    default:     return { title:`${tag} · ${sub.t}`, note:`${h}小时：看教材这一章，再做对应的过去问` + (sub.o ? '。管工事一次学过，可以少花时间' : ''), cat:'qual' };
   }
 }
 function studyTask(t, d){
   const s = studyInfo(d), dow = d.getDay();
   const qp = qualPlan(d, t.slot);
-  if(qp) return qualTask(qp, d, t.slot);
+  if(qp) return qualTask(qp, d, t.slot, t.hours);
+  const h = t.hours || 2;
+  const early = (dow===2 || dow===4) && t.slot==='eve' ? '（没去跑步的话 21:00 就开始）' : '';
   const ex = state.settings.examDate ? dayNum(parseKey(state.settings.examDate)) : null;
   if(ex !== null && dayNum(d) === ex) return { title:'考完了，今天什么都不学', note:'不急着对答案。好好吃一顿，早点睡', hours:0 };
   if(ex !== null && dayNum(d) > ex && dayNum(d) - ex <= 30) return { title:'考学 · 口述试验准备（如果还没考）/ 好好休息', note:'用日语讲清：为什么是我、为什么是这个研究室、研究计划的核心' };
@@ -745,18 +874,22 @@ function studyTask(t, d){
   }
   const book = s.b ? `｜${s.b}` : '';
   if(t.slot === 'eve'){
-    if(dow===1 || dow===3) return { title:`考学 · 新知识：${s.t}`, note:`2小时：先看例题，再合上书自己推一遍${book}` };
-    if(dow===2 || dow===4) return { title:`考学 · 练习：${s.t}`, note:'2小时：做10～15道基础题，每道错题写下错因' };
-    if(dow===5) return { title:'考学 · 复习与错题整理', note:`把这周的错题按错因归类，看哪类最多（本周：${s.t}）` };
-    return { title:`考学 · ${s.t}`, note:'2小时' };
+    if(dow===1 || dow===3) return { title:`考学 · 新知识：${s.t}`, note:`${h}小时：先看例题，再合上书自己推一遍${book}` };
+    if(dow===2 || dow===4) return { title:`考学 · 练习：${s.t}`, note:`${h}小时：做10～15道基础题，每道错题写下错因${early}` };
+    if(dow===5){
+      const we = weekErrs(d);
+      const tally = we.length ? `本周错因：${we.map(([c,n]) => `${c} ${n}`).join(' · ')}。先攻最多的那一类` : '把这周的错题按错因归类，看哪类最多';
+      return { title:'考学 · 复习与错题整理', note:`${tally}（本周：${s.t}）` };
+    }
+    return { title:`考学 · ${s.t}`, note:`${h}小时` };
   }
   if(s.check && t.slot==='am') return { title:`阶段考核：${s.check}`, note:'合上书限时做。没达到的部分，接下来几周的周五和周日上午拿来补，别带着漏洞硬往下走' };
   if(dow === 6) return t.slot==='am'
-    ? { title:`考学 · 系统学习（3小时）：${s.t}`, note:`把这周的内容从头串一遍${book}` }
-    : { title:'考学 · 习题（2小时）', note:`${s.t} 的综合题，计时做` };
+    ? { title:`考学 · 系统学习（${h}小时）：${s.t}`, note:`把这周的内容从头串一遍${book}` }
+    : { title:`考学 · 习题（${h}小时）`, note:`${s.t} 的综合题，计时做` };
   return t.slot==='am'
-    ? { title:'考学 · 综合练习（3小时）', note:'混合本周和之前的题，检查是不是真的会了' }
-    : { title:`考学 · 下周预习（2小时）：${s.next}`, note:'只看概念和例题，不求全懂' };
+    ? { title:`考学 · 综合练习（${h}小时）`, note:'混合本周和之前的题，检查是不是真的会了' }
+    : { title:`考学 · 下周预习（${h}小时）：${s.next}`, note:'只看概念和例题，不求全懂' };
 }
 function eqInfo(d){
   const days = dayNum(d) - dayNum(startDate());
@@ -780,9 +913,9 @@ function resolve(t, d){
                       : { title:`英语 · TOEFL 口语：${pick(EN, d, 2)}`, note:'按最新题型限时作答，录音听一遍，改一处再说一遍' };
                   }
                   return { title:`${t.title}：${pick(EN, d, 2)}`, note:t.note || '一题三遍：直接说 → 整理结构 → 流畅说完' };
-    case 'cnjp':  return { title:`${t.title}：${pick(TOPICS, d, 1)}`, note:'中文写3分钟 → 整理成 结论/理由/例子/补充/总结 → 脱稿说 → 用日语复述（不逐句翻译）' };
+    case 'cnjp':  return { title:`${t.title}：${pick(TOPICS, d, 1)}`, note:'电车上用手机写3分钟 → 整理成 结论/理由/例子/补充/总结。到家后不看稿，用日语说1分钟（洗澡时说也行），不逐句翻译' };
     case 'four':  return { title:`${t.title}：${pick(TOPICS, d, 11)}`, note:'中文200字 · 日语说1～2分钟 · 英语100～150词 · 法语2句。同一个想法，难度各不同' };
-    case 'fr':    { const s = pick(FR, d, 4); return { title:t.title, note:`10分钟语法 · 10分钟听力跟读 · 5分钟 Anki。今日一句：${s[0]}（${s[1]}）` }; }
+    case 'fr':    { const s = pick(FR, d, 4); return { title:t.title, note:`5分钟 Anki · 10分钟语法 · 10分钟听力（在家时可以出声跟读）。今日一句：${s[0]}（${s[1]}）` }; }
     default:      return { title:t.title, note:t.note };
   }
 }
@@ -796,7 +929,10 @@ function tasksFor(k){
   const dated = allDated().filter(x => x.date === k).map((x,i) => Object.assign({ id:`d-${k}-${i}`, core:true }, x))
     .filter(x => !removed.includes(x.id));
   let list = base.filter(t => !removed.includes(t.id) && matchDay(t, d)).concat(dated, rec ? rec.extra : []);
-  if(rec && rec.busy) list = list.filter(t => t.core);
+  const mode = modeOf(rec);
+  if(mode === 'tired') list = list.filter(t => t.core);
+  if(mode === 'late') list = list.filter(t => !isRun(t))
+    .map(t => t.slot === 'eve' ? Object.assign({}, t, { hours:1, time:'21:15' }) : t);
   return list.slice().sort((a,b) => (a.time||'99').localeCompare(b.time||'99'));
 }
 function progress(k){
@@ -817,6 +953,11 @@ function renderTop(){
   const t = new Date();
   $('#quote').textContent = QUOTES[dayNum(t) % QUOTES.length];
   const chips = [], s = state.settings;
+  if(typeof tm !== 'undefined' && tm && tm.start) chips.push(`<span class="chip link" data-timer style="border-color:var(--study);color:var(--study)">⏱ 专注中 · 点这里回去</span>`);
+  // 备份提醒：用了一段时间、超过30天没备份
+  const used = Object.keys(state.days).length;
+  const lb = state.lastBackup ? dayNum(new Date()) - dayNum(parseKey(state.lastBackup)) : dayNum(new Date()) - dayNum(parseKey(state.firstDay));
+  if(used >= 7 && lb >= 30) chips.push(`<span class="chip link" data-backup style="border-color:var(--accent)">📦 ${state.lastBackup ? `${lb}天没备份了` : '还没备份过'} · 点这里导出</span>`);
   if(s.examDate){
     const diff = dayNum(parseKey(s.examDate)) - dayNum(t);
     const name = esc(s.examName || '目标');
@@ -832,20 +973,37 @@ function renderTop(){
   if(toNy <= 31) chips.push(`<span class="chip">离 ${ny.getFullYear()} 年还有 <b>${toNy}</b> 天</span>`);
   $('#chips').innerHTML = chips.join('');
   $('#chips').querySelectorAll('[data-open]').forEach(el => el.onclick = openSheet);
+  $('#chips').querySelectorAll('[data-timer]').forEach(el => el.onclick = showTimer);
+  $('#chips').querySelectorAll('[data-backup]').forEach(el => el.onclick = exportBackup);
 }
 
 // ================= 日历 =================
+// 手机上月历默认收成「一周」，把屏幕留给当天的列表
+const UIKEY = 'nichinichi-ui';
+let ui = {}; try { ui = JSON.parse(localStorage.getItem(UIKEY)) || {}; } catch(e){}
+const isMobile = () => matchMedia('(max-width:899px)').matches;
+const collapsed = () => isMobile() && ui.calOpen !== true;
+const mondayOf = d => addDays(d, -((d.getDay()+6)%7));
+let wk = mondayOf(parseKey(todayKey()));
 function renderCal(){
-  const y = month.getFullYear(), m = month.getMonth();
-  $('#monthTitle').textContent = `${y} 年 ${m+1} 月`;
-  const first = new Date(y,m,1), offset = (first.getDay()+6)%7;
-  const n = new Date(y,m+1,0).getDate();
   const tk = todayKey(), tn = dayNum(new Date()), firstN = dayNum(parseKey(state.firstDay));
   const C = 2*Math.PI*15;
-  let html = '';
-  for(let i=0;i<offset;i++) html += '<div class="cell blank"></div>';
-  for(let d=1; d<=n; d++){
-    const date = new Date(y,m,d), k = keyOf(date);
+  $('#calToggle').hidden = !isMobile();
+  $('#calToggle').textContent = collapsed() ? '展开月历' : '收起';
+  let dates = [], html = '';
+  if(collapsed()){
+    const th = addDays(wk, 3);
+    $('#monthTitle').textContent = `${th.getFullYear()} 年 ${th.getMonth()+1} 月`;
+    for(let i = 0; i < 7; i++) dates.push(addDays(wk, i));
+  } else {
+    const y = month.getFullYear(), m = month.getMonth();
+    $('#monthTitle').textContent = `${y} 年 ${m+1} 月`;
+    const offset = (new Date(y,m,1).getDay()+6)%7, n = new Date(y,m+1,0).getDate();
+    for(let i=0;i<offset;i++) html += '<div class="cell blank"></div>';
+    for(let d=1; d<=n; d++) dates.push(new Date(y,m,d));
+  }
+  for(const date of dates){
+    const k = keyOf(date), d = date.getDate(), m = date.getMonth();
     const future = dayNum(date) > tn;
     const p = progress(k), rec = state.days[k];
     const cls = ['cell'];
@@ -870,19 +1028,39 @@ function renderCal(){
 $('#days').addEventListener('click', e => {
   const b = e.target.closest('.cell[data-k]'); if(!b) return;
   sel = b.dataset.k; renderAll();
-  if(window.innerWidth < 900) $('#dayCard').scrollIntoView({behavior:'smooth', block:'start'});
+  if(isMobile() && !collapsed()) $('#dayCard').scrollIntoView({behavior:'smooth', block:'start'});
 });
-const shiftMonth = n => { month = new Date(month.getFullYear(), month.getMonth()+n, 1); renderCal(); };
+const shiftMonth = n => {
+  if(collapsed()) wk = addDays(wk, 7*n);
+  else month = new Date(month.getFullYear(), month.getMonth()+n, 1);
+  renderCal();
+};
 $('#prevM').onclick = () => shiftMonth(-1);
 $('#nextM').onclick = () => shiftMonth(1);
 $('#thisM').onclick = goToday;
-let tx = null;
-$('#days').addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
-$('#days').addEventListener('touchend', e => {
-  if(tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null;
-  if(Math.abs(dx) > 60) shiftMonth(dx < 0 ? 1 : -1);
-});
-function goToday(){ sel = todayKey(); const t = new Date(); month = new Date(t.getFullYear(), t.getMonth(), 1); renderAll(); }
+$('#calToggle').onclick = () => {
+  ui.calOpen = collapsed(); localStorage.setItem(UIKEY, JSON.stringify(ui));
+  const d = parseKey(sel); month = new Date(d.getFullYear(), d.getMonth(), 1); wk = mondayOf(d);
+  renderCal();
+};
+// 横向滑动：月历上 = 换月/换周，当天列表上 = 换一天（竖着滑不受影响）
+function onSwipe(el, fn){
+  let x0 = null, y0 = null;
+  el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  el.addEventListener('touchend', e => {
+    if(x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) fn(dx < 0 ? 1 : -1);
+  });
+}
+onSwipe($('#days'), shiftMonth);
+function selectDay(k){
+  sel = k; const d = parseKey(k);
+  month = new Date(d.getFullYear(), d.getMonth(), 1); wk = mondayOf(d);
+  renderAll();
+}
+onSwipe($('#taskList'), n => { selectDay(keyOf(addDays(parseKey(sel), n))); toast(n > 0 ? '→ 下一天' : '← 前一天'); });
+function goToday(){ selectDay(todayKey()); }
 $('#goToday').onclick = goToday;
 
 // ================= 路线图 =================
@@ -923,9 +1101,18 @@ function renderDay(){
   $('#dTitle').textContent = `${d.getMonth()+1}月${d.getDate()}日`;
   $('#dSub').textContent = `星期${WD[d.getDay()]} · ${isHoliday(d)?'年末年始':dayType(d)==='rest'?'休息日':'工作日'} · ${rel}`;
   $('#goToday').style.display = diff===0 ? 'none' : '';
-  const busy = !!(rec && rec.busy);
-  $('#busyBtn').classList.toggle('on', busy);
-  $('#busyHint').hidden = !busy;
+  const mode = modeOf(rec), isWork = dayType(d) === 'work';
+  document.querySelectorAll('#modeSeg button').forEach(b => {
+    b.classList.toggle('on', b.dataset.m === mode);
+    if(b.dataset.m === 'late') b.hidden = !isWork;
+  });
+  const hint = { late:'晚下班：今晚不跑步，学习改成 21:15 开始、1小时。到家先好好吃饭。',
+                 tired:'很累：只保留法语、英语、表达和睡觉。少做一点，但别断。早点睡。' }[mode];
+  $('#busyHint').hidden = !hint; $('#busyHint').textContent = hint || '';
+  const ph = d.getDay()===0 ? '这周做到了什么？哪里卡住了？下周最重要的3件事？'
+    : d.getDay()===5 ? '这周最有收获的一件事 / 最常错的那一类题 / 周末想怎么安排'
+    : '今天最想记住的一件事 / 一个情绪和它的原因 / 明天的第一步';
+  $('#note').placeholder = ph;
 
   // 本周重点
   const si = studyInfo(d), ei = eqInfo(d);
@@ -946,6 +1133,8 @@ function renderDay(){
   $('#pTxt').textContent = `${p.done} / ${p.total}`;
 
   const list = tasksFor(sel);
+  const cur = sel === todayKey() ? currentTask(list, rec) : null;
+  renderNow(list, rec, d, cur);
   const groups = [['早晨',[]],['白天',[]],['晚上',[]],['随时',[]]];
   list.forEach(t => groups[!t.time ? 3 : t.time < '09:00' ? 0 : t.time < '18:00' ? 1 : 2][1].push(t));
   let html = '';
@@ -956,13 +1145,14 @@ function renderDay(){
       const done = rec && rec.done[t.id];
       const r = resolve(t, d);
       const cat = CATS[r.cat || t.cat] || CATS.life;
-      html += `<div class="task ${done?'done':''}" style="--c:var(${cat.v})" data-id="${t.id}">
+      const fm = rec && rec.focus && rec.focus[t.id] ? `<span class="tfoc">⏱ ${rec.focus[t.id]}分钟</span>` : '';
+      html += `<div class="task ${done?'done':''} ${cur && cur.id===t.id ? 'cur' : ''}" style="--c:var(${cat.v})" data-id="${t.id}">
         <button class="chk" data-act="tog" aria-label="完成">${CHECK}</button>
         <div class="tbody" data-act="tog">
-          <div class="tline"><span class="ttime">${t.time||''}</span><span class="ttitle">${esc(r.title)}</span><span class="tag">${cat.name}</span></div>
+          <div class="tline"><span class="ttime">${t.time||''}</span><span class="ttitle">${esc(r.title)}</span><span class="tag">${cat.name}</span>${fm}</div>
           ${r.note ? `<div class="tnote">${esc(r.note)}</div>` : ''}
         </div>
-        <button class="tdel" data-act="del" aria-label="这一天不做这项" title="这一天不做这项">✕</button>
+        <button class="tdel" data-act="more" aria-label="更多操作" title="更多操作">⋯</button>
       </div>`;
     });
     html += '</div>';
@@ -970,35 +1160,162 @@ function renderDay(){
   $('#taskList').innerHTML = html || '<div class="empty">这一天还空着，加点什么吧。</div>';
   const note = $('#note');
   if(document.activeElement !== note) note.value = rec ? rec.note : '';
+
+  // 错因：有学习块的日子才显示
+  const hasStudy = list.some(t => { const c = resolve(t, d).cat || t.cat; return c === 'study' || c === 'qual'; });
+  const ep = $('#errPanel');
+  ep.hidden = !hasStudy;
+  if(hasStudy){
+    const errs = (rec && rec.errs) || {};
+    ep.innerHTML = `<h5><span>今天的错题 · 按错因点 +1</span>${lastErr && lastErr.k===sel ? '<button data-undo>撤销上一次</button>' : ''}</h5>` +
+      ERR_CAUSES.map(c => `<button class="chipbtn" data-err="${c}">${c}${errs[c] ? `<b>${errs[c]}</b>` : ''}</button>`).join('');
+  }
+  // 心情和精力
+  const mv = rec && rec.mood, ev = rec && rec.energy;
+  $('#moods').innerHTML =
+    `<div class="grp"><span>心情</span>${MOODS.map((m,i) => `<button data-mood="${i+1}" class="${mv===i+1?'on':''}" aria-label="心情${i+1}">${m}</button>`).join('')}</div>
+     <div class="grp"><span>精力</span>${ENERGY.map((m,i) => `<button data-energy="${i+1}" class="${ev===i+1?'on':''}" aria-label="精力${i+1}">${m}</button>`).join('')}</div>`;
 }
 
+// 「现在」：当前时间落在哪一项上（最后一个开始时间 ≤ 现在的项目）
+function currentTask(list, rec){
+  const nowS = `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
+  const timed = list.filter(t => t.time);
+  let cur = null;
+  timed.forEach(t => { if(t.time <= nowS) cur = t; });
+  // 当前这项已经完成，就往后找第一个没完成的
+  if(cur && rec && rec.done[cur.id]){
+    const nxt = timed.find(t => t.time > cur.time && !rec.done[t.id]);
+    if(nxt) cur = nxt;
+  }
+  return cur || timed.find(t => !(rec && rec.done[t.id])) || null;
+}
+function renderNow(list, rec, d, cur){
+  const box = $('#nowCard');
+  if(!cur){ box.hidden = true; return; }
+  const r = resolve(cur, d), cat = CATS[r.cat || cur.cat] || CATS.life;
+  const done = rec && rec.done[cur.id];
+  const timed = list.filter(t => t.time);
+  const nx = timed.find(t => t.time > cur.time && !(rec && rec.done[t.id]));
+  const nowS = `${pad(new Date().getHours())}:${pad(new Date().getMinutes())}`;
+  const missed = timed.filter(t => t.time < cur.time && !(rec && rec.done[t.id])).length;
+  const early = cur.time > nowS;
+  box.style.setProperty('--c', `var(${cat.v})`);
+  box.hidden = false;
+  box.innerHTML = `<div class="lbl">${early ? `接下来 · ${cur.time}` : `现在 · ${cur.time} 开始`}</div>
+    <div class="tt">${esc(r.title)}</div>
+    ${r.note ? `<div class="nx">${esc(r.note)}</div>` : ''}
+    <div class="row">
+      <button class="btn" data-now="tog">${done ? '已完成 ✓' : '完成'}</button>
+      ${focusable(r.cat || cur.cat) ? '<button class="btn ghost" data-now="focus">开始专注</button>' : ''}
+    </div>
+    ${nx ? `<div class="nx">之后：${nx.time} ${esc(resolve(nx, d).title)}</div>` : '<div class="nx">这是今天最后一件事了。</div>'}
+    ${missed ? `<div class="nx">前面还有 ${missed} 项没勾。做了的补勾一下，没做的也没关系。</div>` : ''}`;
+  box.dataset.id = cur.id;
+}
+
+let lastErr = null;
+const MILESTONES = { 3:'连续3天达标，开了个好头', 7:'连续一周达标 🎉', 14:'连续两周，习惯开始长出来了', 30:'连续30天！这已经是你的生活方式了', 50:'50天，真的了不起', 100:'100天 🏔 回头看看走了多远' };
+function streakNow(){
+  const t = new Date(), firstN = dayNum(parseKey(state.firstDay));
+  let s = 0;
+  for(let i = 0; i < 3650; i++){
+    const d = addDays(t, -i);
+    if(dayNum(d) < firstN) break;
+    if(progress(keyOf(d)).pct >= 0.8) s++; else if(i > 0) break;
+  }
+  return s;
+}
+function toggleTask(id, el){
+  const rec = ensureRec(sel);
+  const before = progress(sel), sBefore = sel === todayKey() ? streakNow() : 0;
+  if(rec.done[id]) delete rec.done[id]; else rec.done[id] = true;
+  save(); renderAll();
+  if(!rec.done[id]) return;
+  const after = progress(sel);
+  const r = el ? el.getBoundingClientRect() : { left: innerWidth/2, top: 120 };
+  const sAfter = sel === todayKey() ? streakNow() : 0;
+  if(sAfter > sBefore && MILESTONES[sAfter]){ burst(r.left + 14, r.top + 14, 40); toast(MILESTONES[sAfter]); }
+  else if(after.done === after.total && before.done < before.total){
+    burst(r.left + 14, r.top + 14, 28);
+    toast(sel === todayKey() ? '今天全部完成，日日是好日 🌿' : '这一天全部完成 🌿');
+  } else burst(r.left + 14, r.top + 14, 8);
+}
+function skipTask(id){
+  const rec = ensureRec(sel);
+  const i = rec.extra.findIndex(t => t.id === id);
+  if(i >= 0) rec.extra.splice(i,1); else rec.removed.push(id);
+  delete rec.done[id];
+}
+function moveTomorrow(id){
+  const t = tasksFor(sel).find(x => x.id === id); if(!t) return;
+  const d = parseKey(sel), r = resolve(t, d);
+  const nk = keyOf(addDays(d, 1));
+  ensureRec(nk).extra.push({ id:'x'+uid(), time:t.time, cat:r.cat || t.cat, title:r.title,
+    note:[r.note, `（从${d.getMonth()+1}/${d.getDate()}挪过来）`].filter(Boolean).join(' '), core:true, hours:t.hours });
+  skipTask(id);
+  save(); renderAll(); toast('挪到明天了，今天先放过自己');
+}
 $('#taskList').addEventListener('click', e => {
   const actEl = e.target.closest('[data-act]'); if(!actEl) return;
   const id = actEl.closest('.task').dataset.id;
-  const rec = ensureRec(sel);
-  if(actEl.dataset.act === 'tog'){
-    const before = progress(sel);
-    if(rec.done[id]) delete rec.done[id]; else rec.done[id] = true;
-    save(); renderAll();
-    const after = progress(sel);
-    if(rec.done[id]){
-      const r = actEl.getBoundingClientRect();
-      if(after.done === after.total && before.done < before.total){
-        burst(r.left + 14, r.top + 14, 28);
-        toast(sel === todayKey() ? '今天全部完成，日日是好日 🌿' : '这一天全部完成 🌿');
-      } else burst(r.left + 14, r.top + 14, 8);
-    }
-  } else if(actEl.dataset.act === 'del'){
-    const i = rec.extra.findIndex(t => t.id === id);
-    if(i >= 0) rec.extra.splice(i,1); else rec.removed.push(id);
-    delete rec.done[id];
-    save(); renderAll(); toast('这一天先不做这项');
-  }
+  if(actEl.dataset.act === 'tog') toggleTask(id, actEl);
+  else if(actEl.dataset.act === 'more') openMenu(id, actEl);
 });
-$('#busyBtn').onclick = () => {
-  const rec = ensureRec(sel); rec.busy = !rec.busy; save(); renderAll();
-  if(rec.busy) toast('只保留核心项，照顾好自己');
-};
+// ⋯ 菜单
+function openMenu(id, anchor){
+  const t = tasksFor(sel).find(x => x.id === id); if(!t) return;
+  const r = resolve(t, parseKey(sel));
+  const m = $('#menu');
+  m.innerHTML = (focusable(r.cat || t.cat) ? '<button data-m="focus">⏱ 开始专注</button>' : '') +
+    '<button data-m="tomorrow">→ 挪到明天</button><button data-m="skip">✕ 这一天不做</button>';
+  m.hidden = false; m.dataset.id = id;
+  const b = anchor.getBoundingClientRect(), w = 190;
+  m.style.left = Math.max(8, Math.min(innerWidth - w - 8, b.right - w)) + 'px';
+  const h = m.offsetHeight;
+  m.style.top = (b.bottom + h + 8 > innerHeight ? b.top - h - 4 : b.bottom + 4) + 'px';
+}
+$('#menu').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if(!b) return;
+  const id = $('#menu').dataset.id; $('#menu').hidden = true;
+  if(b.dataset.m === 'focus') openTimer(id);
+  else if(b.dataset.m === 'tomorrow') moveTomorrow(id);
+  else { skipTask(id); save(); renderAll(); toast('这一天先不做这项'); }
+});
+document.addEventListener('click', e => { if(!e.target.closest('#menu') && !e.target.closest('[data-act="more"]')) $('#menu').hidden = true; });
+window.addEventListener('scroll', () => { $('#menu').hidden = true; }, {passive:true});
+// 「现在」卡片
+$('#nowCard').addEventListener('click', e => {
+  const b = e.target.closest('[data-now]'); if(!b) return;
+  const id = $('#nowCard').dataset.id;
+  if(b.dataset.now === 'tog') toggleTask(id, b); else openTimer(id);
+});
+// 今天的状态
+$('#modeSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-m]'); if(!b) return;
+  const rec = ensureRec(sel); rec.mode = b.dataset.m; delete rec.busy;
+  save(); renderAll();
+  toast({ normal:'按正常节奏来', late:'辛苦了。今晚不跑步，学1小时就好', tired:'只留核心项，照顾好自己' }[rec.mode]);
+});
+// 错因 +1
+$('#errPanel').addEventListener('click', e => {
+  const rec = ensureRec(sel);
+  if(e.target.closest('[data-undo]')){
+    if(lastErr && lastErr.k === sel && rec.errs[lastErr.c]) rec.errs[lastErr.c]--;
+    lastErr = null; save(); renderAll(); return;
+  }
+  const b = e.target.closest('[data-err]'); if(!b) return;
+  const c = b.dataset.err; rec.errs[c] = (rec.errs[c] || 0) + 1; lastErr = { k:sel, c };
+  save(); renderAll();
+});
+// 心情 / 精力（再点一次取消）
+$('#moods').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const rec = ensureRec(sel);
+  if(b.dataset.mood){ const v = +b.dataset.mood; rec.mood = rec.mood === v ? 0 : v; }
+  if(b.dataset.energy){ const v = +b.dataset.energy; rec.energy = rec.energy === v ? 0 : v; }
+  save(); renderAll();
+});
 
 $('#addCat').innerHTML = Object.entries(CATS).map(([k,c]) => `<option value="${k}">${c.name}</option>`).join('');
 $('#addForm').addEventListener('submit', e => {
@@ -1030,15 +1347,18 @@ function renderStats(){
     if(dayNum(date) < firstN) continue;
     const p = progress(keyOf(date)); mDone += p.done; mTotal += p.total;
   }
-  // 本周（周一开始）考学小时
-  let hours = 0;
+  // 本周（周一开始）学习小时：打勾按计划时长，专注计时按实际，取大的
+  let hours = 0, focusMin = 0;
   const mon = addDays(t, -((t.getDay()+6)%7));
   for(let i = 0; i < 7; i++){
     const k = keyOf(addDays(mon,i)), rec = state.days[k];
-    if(rec) tasksFor(k).forEach(x => {
-      if(!rec.done[x.id] || x.cat !== 'study') return;
-      const r = resolve(x, parseKey(k));
-      hours += r.hours !== undefined ? r.hours : (x.hours || 1);
+    if(!rec) continue;
+    Object.values(rec.focus || {}).forEach(m => focusMin += m);
+    tasksFor(k).forEach(x => {
+      const r = resolve(x, parseKey(k)), c = r.cat || x.cat;
+      if(c !== 'study' && c !== 'qual') return;
+      const plan = rec.done[x.id] ? (r.hours !== undefined ? r.hours : (x.hours || 1)) : 0;
+      hours += Math.max(plan, ((rec.focus || {})[x.id] || 0) / 60);
     });
   }
   const agg = {}; Object.keys(CATS).forEach(c => agg[c] = [0,0]);
@@ -1050,14 +1370,126 @@ function renderStats(){
   }
   $('#sStreak').textContent = streak;
   $('#sMonth').textContent = mTotal ? Math.round(mDone/mTotal*100) + '%' : '0%';
-  $('#sHours').textContent = hours + '/20';
+  $('#sHours').textContent = `${Math.round(hours*10)/10}/20`;
+  $('#sFocus').textContent = focusMin >= 60 ? `${Math.floor(focusMin/60)}h${pad(focusMin%60)}` : `${focusMin}分`;
   $('#bars').innerHTML = Object.entries(CATS).map(([k,c]) => {
     const [a,b] = agg[k], pc = b ? Math.round(a/b*100) : 0;
     return `<div class="bar"><span>${c.name}</span><div class="t"><i style="width:${pc}%;background:var(${c.v})"></i></div><span class="p">${b?pc+'%':'—'}</span></div>`;
   }).join('');
+
+  // 半年热力图（每列一周，周一在上）
+  const tn = dayNum(t), weeks = 26;
+  const startMon = addDays(mon, -7*(weeks-1));
+  let heat = '';
+  for(let i = 0; i < weeks*7; i++){
+    const d = addDays(startMon, i), n = dayNum(d), k = keyOf(d);
+    if(n > tn){ heat += '<i class="x"></i>'; continue; }
+    let lv = '';
+    if(n >= firstN){ const p = progress(k).pct; lv = p >= 1 ? 'l4' : p >= .8 ? 'l3' : p >= .4 ? 'l2' : p > 0 ? 'l1' : ''; }
+    heat += `<i class="${lv} ${n===tn?'t':''}" title="${d.getMonth()+1}/${d.getDate()}"></i>`;
+  }
+  $('#heat').innerHTML = heat;
+  const hw = $('#heat'); hw.scrollLeft = hw.scrollWidth;
+
+  // 心情：最近30天 + 心情和完成度的关系
+  const MC = ['','#c0583a','#e0a05e','#c9bfa8','#8fc9a3','#3e9b6a'];
+  let ml = '', ms = 0, mc = 0; const good = [], bad = [];
+  for(let i = 29; i >= 0; i--){
+    const d = addDays(t, -i), r = state.days[keyOf(d)], m = r && r.mood;
+    ml += `<i style="${m ? `background:${MC[m]}` : ''}" title="${d.getMonth()+1}/${d.getDate()}"></i>`;
+    if(m){ ms += m; mc++; const p = progress(keyOf(d)).pct; if(m >= 4) good.push(p); if(m <= 2) bad.push(p); }
+  }
+  $('#moodline').innerHTML = ml;
+  const avg = a => Math.round(a.reduce((x,y) => x+y, 0) / a.length * 100);
+  $('#moodAvg').textContent = mc ? `平均 ${(ms/mc).toFixed(1)} / 5` : '在日记上方点一下心情就会记录';
+  // 错因（最近30天）
+  const es = {};
+  for(let i = 0; i < 30; i++){ const r = state.days[keyOf(addDays(t,-i))]; if(r && r.errs) Object.entries(r.errs).forEach(([c,n]) => { if(n) es[c] = (es[c]||0)+n; }); }
+  const el = Object.entries(es).sort((a,b) => b[1]-a[1]);
+  let insight = '';
+  if(good.length >= 3 && bad.length >= 3) insight = `<div>心情好的日子平均完成 <b>${avg(good)}%</b>，心情差的日子 <b>${avg(bad)}%</b>。${avg(good) - avg(bad) > 20 ? '状态对你影响很大，低落的日子就点「很累」，别硬撑。' : '心情不太影响你的执行力，很稳。'}</div>`;
+  $('#errStat').innerHTML = insight + (el.length ? `<div>最近30天的错因：${el.map(([c,n]) => `${c} <b>${n}</b>`).join(' · ')}</div>` : '');
 }
 
 function renderAll(){ renderTop(); renderCal(); renderRoad(); renderDay(); renderStats(); }
+
+// ================= 专注计时 =================
+// 用开始时间戳计算，手机锁屏、切到别的 App 再回来也不会乱
+const TKEY = 'nichinichi-timer';
+let tm = null; try { tm = JSON.parse(localStorage.getItem(TKEY)); } catch(e){}
+let tmTick = null, tmLen = 25, actx = null;
+const saveTm = () => tm ? localStorage.setItem(TKEY, JSON.stringify(tm)) : localStorage.removeItem(TKEY);
+const tmElapsed = () => tm && tm.start ? (Date.now() - tm.start) / 1000 : 0;
+function openTimer(id){
+  const k = sel, t = tasksFor(k).find(x => x.id === id); if(!t) return;
+  if(tm && tm.start && (tm.k !== k || tm.id !== id)){
+    if(!confirm('另一项还在专注计时。结束它（记录已用时间），开始这一项？')){ showTimer(); return; }
+    stopTimer(true);
+  }
+  if(!tm || tm.k !== k || tm.id !== id) tm = { k, id, title: resolve(t, parseKey(k)).title, len: tmLen, start: null, sessions: 0 };
+  saveTm(); showTimer();
+}
+function showTimer(){
+  $('#timer').hidden = false; $('#tmTitle').textContent = tm.title;
+  renderTimer(); clearInterval(tmTick); tmTick = setInterval(renderTimer, 1000);
+}
+function renderTimer(){
+  if(!tm) return;
+  const total = tm.len * 60, el = Math.min(tmElapsed(), total), left = Math.max(0, total - el);
+  $('#tmClock').textContent = `${pad(Math.floor(left/60))}:${pad(Math.floor(left%60))}`;
+  $('#tmBar').style.width = (el / total * 100) + '%';
+  $('#tmLen').querySelectorAll('button').forEach(b => { b.classList.toggle('on', +b.dataset.l === tm.len); b.disabled = !!tm.start; });
+  $('#tmStart').hidden = !!tm.start;
+  $('#tmStart').textContent = tm.sessions ? '再来一个' : '开始';
+  $('#tmStop').hidden = !tm.start;
+  document.title = tm.start ? `⏱ ${$('#tmClock').textContent} · 日日是好日` : '日日是好日 · 日程';
+  if(tm.start && el >= total) finishTimer();
+}
+function addFocus(k, id, min){ const r = ensureRec(k); r.focus[id] = (r.focus[id] || 0) + min; save(); }
+function chime(){
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, .35, .7].forEach(s => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = 880; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(.0001, actx.currentTime + s);
+      g.gain.exponentialRampToValueAtTime(.3, actx.currentTime + s + .02);
+      g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + s + .3);
+      o.start(actx.currentTime + s); o.stop(actx.currentTime + s + .32);
+    });
+  } catch(e){}
+  if(navigator.vibrate) navigator.vibrate([200,100,200]);
+}
+function finishTimer(){
+  addFocus(tm.k, tm.id, tm.len);
+  tm.sessions = (tm.sessions || 0) + 1; tm.start = null; saveTm();
+  chime(); $('#timer').hidden = false;
+  $('#tmSub').textContent = `完成第 ${tm.sessions} 个专注（${tm.len}分钟）！站起来喝口水，休息5分钟再来。`;
+  renderTimer(); renderAll();
+}
+function stopTimer(silent){
+  const min = Math.round(tmElapsed() / 60);
+  if(tm && tm.start && min >= 1) addFocus(tm.k, tm.id, min);
+  tm = null; saveTm(); clearInterval(tmTick);
+  $('#timer').hidden = true; document.title = '日日是好日 · 日程';
+  renderAll();
+  if(!silent && min >= 1) toast(`记录了 ${min} 分钟专注`);
+}
+$('#tmLen').addEventListener('click', e => {
+  const b = e.target.closest('[data-l]'); if(!b || !tm || tm.start) return;
+  tm.len = tmLen = +b.dataset.l; saveTm(); renderTimer();
+});
+$('#tmStart').onclick = () => {
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch(e){}
+  tm.start = Date.now(); saveTm();
+  $('#tmSub').textContent = '手机锁屏也没关系，回来时会按真实时间继续算。到点会震动、响一声。';
+  renderTimer();
+};
+$('#tmStop').onclick = () => stopTimer(false);
+$('#tmClose').onclick = () => {
+  if(tm && tm.start){ $('#timer').hidden = true; clearInterval(tmTick); tmTick = setInterval(renderTimer, 1000); renderTop(); toast('还在后台计时，点顶部的 ⏱ 回来'); }
+  else { tm = null; saveTm(); $('#timer').hidden = true; clearInterval(tmTick); renderAll(); }
+};
 
 // ================= 设置 =================
 let tplTab = 'work';
@@ -1069,6 +1501,7 @@ function openSheet(){
   $('#restDays').innerHTML = [1,2,3,4,5,6,0].map(i =>
     `<label><input type="checkbox" value="${i}" ${state.settings.restDays.includes(i)?'checked':''}>周${WD[i]}</label>`).join('');
   renderTpl();
+  $('#backupInfo').textContent = state.lastBackup ? `上次备份：${state.lastBackup}。` : '还没备份过，建议每月导出一次。';
   $('#mask').classList.add('on'); $('#sheet').classList.add('on');
 }
 function closeSheet(){ $('#mask').classList.remove('on'); $('#sheet').classList.remove('on'); renderAll(); }
@@ -1106,6 +1539,7 @@ function renderTpl(){
       <input class="inp" data-f="title" value="${esc(t.title)}">
       <select class="inp" data-f="cat">${opts(t.cat)}</select>
       <button class="x" data-del aria-label="删除">✕</button>
+      <div class="dows">${[1,2,3,4,5,6,0].map(w => `<button type="button" data-dow="${w}" class="${t.dow && t.dow.includes(w)?'on':''}">${WD[w]}</button>`).join('')}<small>${t.dow?'':'每天都有'}</small></div>
       ${tplMeta(t)}
     </div>`).join('');
 }
@@ -1114,6 +1548,13 @@ $('#tplList').addEventListener('input', e => {
   state.templates[tplTab][+row.dataset.i][e.target.dataset.f] = e.target.value; save();
 });
 $('#tplList').addEventListener('click', e => {
+  const db = e.target.closest('[data-dow]');
+  if(db){
+    const t = state.templates[tplTab][+db.closest('.trow').dataset.i], w = +db.dataset.dow;
+    const s = new Set(t.dow || []); s.has(w) ? s.delete(w) : s.add(w);
+    if(s.size) t.dow = [...s].sort(); else { delete t.dow; delete t.nth; }
+    save(); renderTpl(); return;
+  }
   if(!e.target.closest('[data-del]')) return;
   state.templates[tplTab].splice(+e.target.closest('.trow').dataset.i, 1); save(); renderTpl();
 });
@@ -1127,12 +1568,15 @@ $('#tplReset').onclick = () => {
   if(!confirm('把工作日和休息日模板恢复成推荐版本？打过勾的日子不受影响。')) return;
   state.templates = defaultTemplates(); save(); renderTpl();
 };
-$('#exp').onclick = () => {
+function exportBackup(){
+  state.lastBackup = todayKey(); save();
   const blob = new Blob([JSON.stringify(state, null, 1)], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = `日日是好日-备份-${todayKey()}.json`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-};
+  toast('备份已导出，存到网盘或发给自己一份更安心'); renderTop();
+}
+$('#exp').onclick = exportBackup;
 $('#imp').onclick = () => $('#impFile').click();
 $('#impFile').onchange = async e => {
   const f = e.target.files[0]; if(!f) return;
@@ -1168,12 +1612,19 @@ function burst(x, y, n){
 
 // 过了午夜自动切到新的一天
 let lastToday = todayKey();
-function checkDay(){ const k = todayKey(); if(k !== lastToday){ if(sel === lastToday) sel = k; lastToday = k; renderAll(); } }
+function checkDay(){
+  const k = todayKey();
+  if(k !== lastToday){ const follow = sel === lastToday; lastToday = k; if(follow) selectDay(k); else renderAll(); }
+  else if(sel === k && !document.hidden) renderDay();   // 刷新"现在该做"
+}
 setInterval(checkDay, 60000);
 document.addEventListener('visibilitychange', () => { if(!document.hidden) checkDay(); });
+let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(renderCal, 200); });
 
 save();
 renderAll();
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch(e){}
+if(tm && tm.start){ if(Date.now() - tm.start >= tm.len*60000) finishTimer(); else showTimer(); }
 if('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

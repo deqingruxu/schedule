@@ -1,5 +1,5 @@
-// 日日是好日：离线可用。改了文件内容就把 VERSION 数字加一，手机会换成新版。
-const VERSION = 'nichi-v4';
+﻿// 日日是好日：离线可用。改了文件内容就把 VERSION 数字加一，手机会换成新版。
+const VERSION = 'nichi-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
